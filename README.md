@@ -2,17 +2,19 @@
 
 <p align="center"><b>A quieter space to choose your cards, reveal a spread, and reflect on a question.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-tarot/">Introduction</a> · <a href="https://tarot.songhai.site">Open app</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">在安静的空间里选牌、揭开牌阵，围绕一个问题展开思考。</p>
+
+<p align="center"><a href="https://songhaifan.github.io/frankie-tarot/">Introduction / 项目介绍</a> · <a href="https://tarot.songhai.site">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Tarot — actual application interface"></p>
 
-## What it does
+## What it does / 可以做什么
 
-- Choose a spread and manually pick cards from the interactive table.
-- Explore artwork, card packs and card backs in the library.
-- Reveal a reading and return to its private recovery state.
+- Choose a spread and manually pick cards from the interactive table.<br>选择牌阵，在交互牌桌上手动选牌。
+- Explore artwork, card packs and card backs in the library.<br>在牌库中浏览画作、卡包与牌背。
+- Reveal a reading and return to its private recovery state.<br>揭开解读，并返回该次解读的私密恢复状态。
 
-## Run locally
+## Run locally / 本地运行
 
 ```sh
 npm ci
@@ -21,11 +23,15 @@ npm run dev
 
 The app uses `https://tarot-api.songhai.site` by default. Public service URL options are documented in `.env.example`.
 
-## Before you start
+应用默认使用 `https://tarot-api.songhai.site`。公共服务地址选项见 `.env.example`。
+
+## Before you start / 开始之前
 
 The app owns orientation and reading state and does not use the API’s random-draw endpoints. Choosing or revealing cards does not request an AI reading; interpretation follows an explicit user action.
 
-## For developers
+应用自行管理正逆位与解读状态，不使用 API 的随机抽牌端点。选牌或翻牌不会请求 AI 解读；解读只在用户明确操作后开始。
+
+## For developers / 开发说明
 
 ```sh
 npm run typecheck
@@ -37,7 +43,9 @@ npm run test:vercel
 
 The project guide includes MCP preview setup and browser acceptance steps.
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+项目指南包含 MCP 预览配置与浏览器验收步骤。
+
+[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
 
 ---
 
