@@ -80,10 +80,6 @@
         "The app loads cards, artwork URLs and spread definitions from the Tarot API. The standalone draw does not require your own model key, but it needs that catalog connection. Treat readings as reflection, not a prediction or professional advice."
       ]
     ],
-    "run_title": "Run the table locally",
-    "run_note": "Start Vite and use the URL it prints. By default the catalog comes from the hosted Tarot API. VITE_TAROT_API_URL can point at a compatible local or staging catalog; no model key is needed for manual drawing.",
-    "guide": "Screenshot & content update guide",
-    "audit": "Code & interface audit",
     "source": "Source code",
     "skip": "Skip to content",
     "footer": "A Frankie project by Songhai Fan"
@@ -169,10 +165,6 @@
         "牌、图片地址与牌阵定义来自 Tarot API。手动抽牌不需要你自己的模型 key，但仍需要连上牌库服务。把解读用作反思，不把它当成预测或专业建议。"
       ]
     ],
-    "run_title": "在本地打开牌桌",
-    "run_note": "启动 Vite 后，打开它打印的地址。默认连接线上 Tarot API；VITE_TAROT_API_URL 可指向兼容的本地或预发布目录。手动抽牌不需要模型 key。",
-    "guide": "截图与内容更新指南",
-    "audit": "源码与界面核对记录",
     "source": "源代码",
     "skip": "跳至内容",
     "footer": "Songhai Fan 的 Frankie 系列项目"

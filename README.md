@@ -4,48 +4,60 @@
 
 <p align="center">在安静的空间里选牌、揭开牌阵，围绕一个问题展开思考。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-tarot/">Introduction / 项目介绍</a> · <a href="https://tarot.songhai.site">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-tarot/">Introduction / 项目介绍</a> · <a href="https://tarot.songhai.site">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-tarot/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Tarot — actual application interface"></p>
 
-## What it does / 可以做什么
+## Quick Start / 本地运行
 
-- Choose a spread and manually pick cards from the interactive table.<br>选择牌阵，在交互牌桌上手动选牌。
-- Explore artwork, card packs and card backs in the library.<br>在牌库中浏览画作、卡包与牌背。
-- Reveal a reading and return to its private recovery state.<br>揭开解读，并返回该次解读的私密恢复状态。
+Requires Node.js 22+ and npm. The app connects to `https://tarot-api.songhai.site` by default; copy [`.env.example`](.env.example) to `.env.local` if you want to override `VITE_TAROT_API_URL`, `CORE_MCP_URL`, or `PUBLIC_BASE_URL`.
 
-## Run locally / 本地运行
+需要 Node.js 22+ 与 npm。应用默认连接 `https://tarot-api.songhai.site`；如需自定义 `VITE_TAROT_API_URL`、`CORE_MCP_URL` 或 `PUBLIC_BASE_URL`，可复制 [`.env.example`](.env.example) 为 `.env.local` 后修改。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-tarot.git
+cd frankie-tarot
 npm ci
 npm run dev
 ```
 
-The app uses `https://tarot-api.songhai.site` by default. Public service URL options are documented in `.env.example`.
+## Architecture & Structure / 技术栈与目录结构
 
-应用默认使用 `https://tarot-api.songhai.site`。公共服务地址选项见 `.env.example`。
+Built with **React 19**, **TypeScript**, **Vite 7**, **Tailwind CSS 4**, **Three.js**, **OGL**, **GSAP**, **Motion**, **d3-force**, **i18next**, and the **Model Context Protocol SDK** (`@modelcontextprotocol/sdk`, `@modelcontextprotocol/ext-apps`).
 
-## Before you start / 开始之前
+基于 **React 19**、**TypeScript**、**Vite 7**、**Tailwind CSS 4**、**Three.js**、**OGL**、**GSAP**、**Motion**、**d3-force**、**i18next** 与 **MCP SDK**（`@modelcontextprotocol/sdk`、`@modelcontextprotocol/ext-apps`）构建。
 
-The app owns orientation and reading state and does not use the API’s random-draw endpoints. Choosing or revealing cards does not request an AI reading; interpretation follows an explicit user action.
+- `src/` — Standalone web app (`src/app/`, `src/features/`, `src/api/`, `src/host/`, `src/i18n/`, `src/shared/`)<br>独立网页应用源码、牌桌交互、宿主桥接与多语言模块
+- `mcp/` — MCP app server, widget build script (`mcp/build.mjs`), and unit tests ([mcp/README.md](mcp/README.md))<br>MCP 应用服务端、组件打包脚本与单元测试
+- `api/` — Vercel serverless MCP endpoint (`api/mcp.ts`)<br>Vercel Serverless MCP 入口
+- `tests/` — Interaction tests, Vercel MCP tests, and Playwright browser acceptance checks<br>交互测试、Vercel MCP 测试与 Playwright 浏览器验收脚本
+- `docs/` — [Project guide](docs/guide.md), API deployment, and picking/GPU rendering notes<br>[项目指南](docs/guide.md)、API 部署与选牌渲染设计文档
 
-应用自行管理正逆位与解读状态，不使用 API 的随机抽牌端点。选牌或翻牌不会请求 AI 解读；解读只在用户明确操作后开始。
+## Development & Testing / 开发与测试
 
-## For developers / 开发说明
+| Command / 命令 | Description / 说明 |
+| --- | --- |
+| `npm run dev` | Start Vite dev server / 启动 Vite 开发服务器 |
+| `npm run typecheck` | Run TypeScript type-check (`tsc --noEmit`) / 运行 TypeScript 类型检查 |
+| `npm run build` | Build frontend production bundle / 构建前端生产包 |
+| `npm run build:vercel` | Run full Vercel build (`scripts/vercel-build.mjs`) / 执行完整 Vercel 构建 |
+| `npm run mcp:dev` | Build and start the local MCP server / 构建并启动本地 MCP 服务 |
+| `npm run mcp:test` | Run MCP unit tests (`mcp/*.test.ts`) / 运行 MCP 单元测试 |
+| `npm run test:interaction` | Run app interaction tests / 运行应用交互测试 |
+| `npm run test:vercel` | Run Vercel MCP endpoint tests / 运行 Vercel MCP 接口测试 |
+| `npm run test:browser` | Run Playwright browser acceptance suite / 运行 Playwright 浏览器验收测试 |
 
-```sh
-npm run typecheck
-npm run build:vercel
-npm run mcp:test
-npm run test:interaction
-npm run test:vercel
-```
+## Contributing / 参与贡献
 
-The project guide includes MCP preview setup and browser acceptance steps.
+1. Fork the repo and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建功能或修复分支。
+2. Run `npm run typecheck`, `npm run mcp:test`, `npm run test:interaction`, and `npm run build:vercel` to verify your changes.<br>运行 `npm run typecheck`、`npm run mcp:test`、`npm run test:interaction` 与 `npm run build:vercel` 验证改动。
+3. Open a Pull Request describing your changes and verification results.<br>提交 Pull Request，说明改动内容与验证结果。
 
-项目指南包含 MCP 预览配置与浏览器验收步骤。
+## License / 许可证
 
-[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
+No open-source license file is currently included in this repository. Please open an issue or contact the author before redistributing code or artwork.
+
+本仓库暂未包含独立的开源许可证文件；如需在外部项目中使用或再分发代码与图像素材，请先通过 Issue 或联系作者确认授权。
 
 ---
 
