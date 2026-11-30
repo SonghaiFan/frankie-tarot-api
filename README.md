@@ -4,50 +4,65 @@
 
 <p align="center">面向应用与智能体的只读塔罗数据服务，提供双语牌义、牌阵定义与可选的抽牌功能。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-tarot-api/">Introduction / 项目介绍</a> · <a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-tarot-api/">Introduction / 项目介绍</a> · <a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/ui.png" width="900" alt="Frankie Tarot API — project preview"></p>
 
-## What it does / 可以做什么
+## Quick Start / 本地运行
 
-- Retrieve 78 bilingual cards and 11 spread definitions over REST.<br>通过 REST 获取 78 张双语卡牌与 11 种牌阵定义。
-- Connect agents through the UI-free MCP service.<br>通过不带 UI 的 MCP 服务连接智能体。
-- Draw distinct cards or a spread when the user explicitly delegates drawing.<br>在用户明确委托抽牌时，抽取不重复的卡牌或完整牌阵。
+Requires Node.js 24.x (`engines.node: "24.x"`). No API key or environment variables are needed.
 
-## Run locally / 本地运行
-
-Use npm to install dependencies and start the local service:
-
-使用 npm 安装依赖并启动本地服务：
+需要 Node.js 24.x（见 `package.json` 中的 `engines.node`），无需配置 API key 或环境变量。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-tarot-api.git
+cd frankie-tarot-api
 npm ci
 npm run api
 ```
 
-REST and MCP are served at http://127.0.0.1:3001. Use `npm run dev` to edit the documentation site.
+REST and Agent MCP endpoints run locally at `http://127.0.0.1:3001`. Run `npm run dev` in a separate terminal when editing the interactive API documentation frontend.
 
-REST 与 MCP 服务运行于 http://127.0.0.1:3001。编辑文档站点时使用 `npm run dev`。
+本地 REST 与 Agent MCP 服务运行于 `http://127.0.0.1:3001`。如需编辑交互式 API 文档前端，可在另一个终端运行 `npm run dev`。
 
-## Before you start / 开始之前
+## Architecture & Structure / 技术栈与目录结构
 
-The public service needs no API key. The calling app owns orientation and interpretation. A random draw is a new sample, so an uncertain request must not be retried as if it were the same reading. Full contracts and examples are in the project guide.
+Built with TypeScript, Node.js, `@modelcontextprotocol/sdk`, Zod, esbuild, React, Vite, and Tailwind CSS. Serves 78 bilingual cards and 11 spread definitions over REST and UI-free MCP.
 
-公共服务无需 API key。调用方应用管理正逆位与解读。随机抽牌每次都会产生新样本，因此请求结果不确定时，不能将重试视为同一次解读。完整约定与示例见项目指南。
+采用 TypeScript、Node.js、`@modelcontextprotocol/sdk`、Zod、esbuild、React、Vite 与 Tailwind CSS 构建，通过 REST 与无界面 MCP 提供 78 张双语卡牌与 11 种牌阵定义。
 
-## For developers / 开发说明
+- `src/api/` — Core query/draw logic (`core.ts`), HTTP router (`http.ts`), Zod contracts (`contracts.ts`), and OpenAPI generator (`openapi.ts`).<br>`src/api/` — 核心查询与抽牌逻辑、HTTP 路由、Zod 接口契约与 OpenAPI 生成模块。
+- `src/data/` — Source tarot dataset (`tarot.json`) with bilingual card meanings and spread revisions.<br>`src/data/` — 源数据文件（`tarot.json`），包含双语牌义与牌阵修订版本。
+- `mcp/` — UI-free MCP server (`agent.ts`), HTTP transport (`agent-http.ts`), and stdio entrypoint (`agent-main.ts`).<br>`mcp/` — 无界面 MCP 服务实现、HTTP 传输层与 stdio 入口。
+- `api/` — Vercel serverless entrypoints (`rest.ts`, `mcp-agent.ts`, `health.ts`).<br>`api/` — Vercel 无服务器部署入口（REST、MCP、健康检查）。
+- `src/app/` — React/Vite API documentation and spread preview web UI.<br>`src/app/` — React/Vite 交互式 API 文档与牌阵预览前端。
+- `scripts/` & `tests/` — Build/bundle/smoke/OpenAPI scripts and Node test suites (`api.test.ts`, `contracts.test.ts`, `pkt.test.ts`, `api-deployment.test.ts`).<br>`scripts/` 与 `tests/` — 构建、打包、冒烟、OpenAPI 生成脚本以及接口与契约测试。
 
-```sh
-npm run api:test
-npm run typecheck
-npm run build
-```
+## Development & Testing / 开发与测试
 
-Contract maintenance, smoke checks and deployment instructions remain in the project guide.
+| Command / 命令 | Script / 实际脚本 | Description / 说明 |
+| --- | --- | --- |
+| `npm run api` | `node --import tsx scripts/api-server.ts` | Start local REST + MCP server at `http://127.0.0.1:3001` / 启动本地 REST 与 MCP 服务 |
+| `npm run dev` | `vite` | Start Vite dev server for the API docs frontend / 启动文档前端开发服务器 |
+| `npm run api:test` | `node --import tsx --test tests/*.test.ts` | Run REST, contract, PKT, and deployment tests / 运行接口、契约与部署测试 |
+| `npm run typecheck` | `tsc --noEmit` | Run TypeScript type checking / 执行 TypeScript 类型检查 |
+| `npm run build` | `node scripts/build.mjs` | Build docs frontend and API artifacts / 构建文档前端与服务端产物 |
+| `npm run api:bundle` | `node scripts/api-build.mjs` | Bundle serverless API entrypoints with esbuild / 使用 esbuild 打包服务端入口 |
+| `npm run mcp:agent` | `node --import tsx mcp/agent-main.ts` | Run the stdio MCP server directly / 直接运行 stdio 模式 MCP 服务 |
+| `npm run openapi:generate` | `node --import tsx scripts/generate-openapi.ts` | Regenerate `public/openapi.json` from contracts / 从契约重新生成 `public/openapi.json` |
+| `npm run preview` | `vite preview` | Preview the built documentation site / 预览构建后的文档站点 |
 
-接口约定维护、冒烟检查与部署说明见项目指南。
+## Contributing / 参与贡献
 
-[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
+1. Fork this repository and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建开发分支。
+2. If you update API schemas or contracts, regenerate `public/openapi.json` with `npm run openapi:generate` and review [docs/guide.md](docs/guide.md).<br>如修改接口结构或契约，请运行 `npm run openapi:generate` 更新 `public/openapi.json`，并参考 [docs/guide.md](docs/guide.md)。
+3. Verify changes with `npm run api:test`, `npm run typecheck`, and `npm run build` (the same checks run in CI), then open a pull request.<br>提交前运行 `npm run api:test`、`npm run typecheck` 与 `npm run build`（与 CI 检查一致），再发起 Pull Request。
+
+## License / 许可证
+
+No `LICENSE` file is currently included in this repository. All rights reserved unless otherwise specified.
+
+当前仓库未包含 `LICENSE` 文件；如无另行说明，保留所有权利。
 
 ---
 
