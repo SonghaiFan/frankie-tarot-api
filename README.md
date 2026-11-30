@@ -2,19 +2,23 @@
 
 <p align="center"><b>Read-only tarot data for applications and agents, with bilingual cards, spread definitions and optional draws.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-tarot-api/">Introduction</a> · <a href="https://tarot-api.songhai.site/">API docs</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">面向应用与智能体的只读塔罗数据服务，提供双语牌义、牌阵定义与可选的抽牌功能。</p>
+
+<p align="center"><a href="https://songhaifan.github.io/frankie-tarot-api/">Introduction / 项目介绍</a> · <a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
 
 <p align="center"><img src="docs/readme/assets/ui.png" width="900" alt="Frankie Tarot API — project preview"></p>
 
-## What it does
+## What it does / 可以做什么
 
-- Retrieve 78 bilingual cards and 11 spread definitions over REST.
-- Connect agents through the UI-free MCP service.
-- Draw distinct cards or a spread when the user explicitly delegates drawing.
+- Retrieve 78 bilingual cards and 11 spread definitions over REST.<br>通过 REST 获取 78 张双语卡牌与 11 种牌阵定义。
+- Connect agents through the UI-free MCP service.<br>通过不带 UI 的 MCP 服务连接智能体。
+- Draw distinct cards or a spread when the user explicitly delegates drawing.<br>在用户明确委托抽牌时，抽取不重复的卡牌或完整牌阵。
 
-## Run locally
+## Run locally / 本地运行
 
 Use npm to install dependencies and start the local service:
+
+使用 npm 安装依赖并启动本地服务：
 
 ```sh
 npm ci
@@ -23,11 +27,15 @@ npm run api
 
 REST and MCP are served at http://127.0.0.1:3001. Use `npm run dev` to edit the documentation site.
 
-## Before you start
+REST 与 MCP 服务运行于 http://127.0.0.1:3001。编辑文档站点时使用 `npm run dev`。
+
+## Before you start / 开始之前
 
 The public service needs no API key. The calling app owns orientation and interpretation. A random draw is a new sample, so an uncertain request must not be retried as if it were the same reading. Full contracts and examples are in the project guide.
 
-## For developers
+公共服务无需 API key。调用方应用管理正逆位与解读。随机抽牌每次都会产生新样本，因此请求结果不确定时，不能将重试视为同一次解读。完整约定与示例见项目指南。
+
+## For developers / 开发说明
 
 ```sh
 npm run api:test
@@ -37,7 +45,9 @@ npm run build
 
 Contract maintenance, smoke checks and deployment instructions remain in the project guide.
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+接口约定维护、冒烟检查与部署说明见项目指南。
+
+[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
 
 ---
 
