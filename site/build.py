@@ -1,34 +1,70 @@
 #!/usr/bin/env python3
 """Build the independent Aura introduction. No app build, environment or live API needed."""
-import argparse,html,json,shutil
+import argparse, html, json, shutil
 from pathlib import Path
-H=html.escape
 
-def build(repo,out):
- cfg=json.loads((repo/'site/project.json').read_text());content=json.loads((repo/'site/content.json').read_text());catalog=json.loads((repo/'site/catalog-sample.json').read_text());out.mkdir(parents=True,exist_ok=True);media=out/'media';media.mkdir(exist_ok=True)
- for n in ['style.css','spreads.js']:shutil.copy(repo/'site'/n,out/n)
- for src,dest in [('docs/readme/assets/frankie.svg','signature.svg'),('docs/readme/banner.png','banner.png'),('docs/readme/assets/fool.webp','fool.webp'),('docs/readme/assets/star.webp','star.webp')]:shutil.copy(repo/src,media/dest)
- shots=['home-current.png','spreads-current.png','picking-current.png','library-current.png']
- for n in shots:shutil.copy(repo/'site/assets'/n,media/n)
- shutil.copy(repo/'site/assets/demo.gif',media/'demo.gif');(out/'.nojekyll').touch()
- for lang,c in content.items():
-  zh=lang=='zh';locale='zh-CN' if zh else 'en';pre='../' if zh else './';dest=out/'zh' if zh else out;dest.mkdir(exist_ok=True)
-  articles=lambda xs:''.join('<article><h3>'+H(a)+'</h3><p>'+H(b)+'</p></article>' for a,b in xs)
-  samples=[{'name':s['names'][locale],'labels':s['labelsByLocale'][locale]} for s in catalog['spreads']]
-  data=json.dumps(samples,ensure_ascii=False).replace('<','\\u003c')
-  controls=''.join(f'<button type="button" data-spread="{i}" aria-pressed="{str(i==0).lower()}">{H(s["name"])}</button>' for i,s in enumerate(samples))
-  gallery=''.join(f'<figure><a href="{pre}media/{n}"><img src="{pre}media/{n}" alt="{H(cap)}" width="1468" height="1247" loading="lazy"></a><figcaption>{H(cap)}</figcaption></figure>' for n,cap in zip(shots,c['captions']))
-  title='Frankie Tarot | '+('亲手抽牌，换个角度看问题' if zh else 'A question, a spread, your cards')
-  body=f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{H(title)}</title><meta name="description" content="{H(c['intro'])}"><meta name="theme-color" content="#030308"><link rel="stylesheet" href="{pre}style.css"><link rel="canonical" href="{cfg['pages_url']+('zh/' if zh else '')}"><link rel="alternate" hreflang="en" href="{cfg['pages_url']}"><link rel="alternate" hreflang="zh-CN" href="{cfg['pages_url']}zh/"><meta property="og:type" content="website"><meta property="og:url" content="{cfg['pages_url']+('zh/' if zh else '')}"><meta property="og:title" content="Frankie Tarot"><meta property="og:description" content="{H(c['intro'])}"><meta property="og:image" content="{cfg['pages_url']}media/banner.png"></head><body>
-<a class="skip" href="#main">{H(c['skip'])}</a><header class="shell"><a class="brand" href="{pre}"><img src="{pre}media/signature.svg" alt="Frankie" width="96" height="40"><span>TAROT</span></a><nav aria-label="{'页面导航' if zh else 'Page navigation'}"><a href="#table">{H(c['nav'][0])}</a><a href="#decks">{H(c['nav'][1])}</a><a href="#screens">{H(c['nav'][2])}</a><a href="{pre}" lang="en" {'aria-current="page"' if not zh else ''}>EN</a><a href="{pre}zh/" lang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav></header>
-<main id="main" class="shell"><section class="hero"><div><p class="eyebrow">AURA / TAROT</p><h1>{H(c['headline']).replace(chr(10),'<br>')}</h1><p class="lead">{H(c['intro'])}</p><a class="button" href="{cfg['app_url']}">{H(c['open'])} ↗</a></div><figure class="hero-screen"><img src="{pre}media/home-current.png" alt="{H(c['captions'][0])}" width="1468" height="1247" fetchpriority="high"></figure></section>
-<section class="section concept" id="table"><div><h2>{H(c['concept_title'])}</h2><p class="lead">{H(c['concept'])}</p></div><div class="spread-demo"><h3>{H(c['demo_title'])}</h3><div class="spread-controls">{controls}</div><ol id="positions" aria-live="polite">{''.join('<li>'+H(x)+'</li>' for x in samples[0]['labels'])}</ol><p class="small">{H(c['demo_note'])}</p></div></section>
-<section class="section" id="features"><h2>{H(c['features_title'])}</h2><div class="features">{articles(c['features'])}</div></section>
-<section class="section library" id="decks"><div><h2>{H(c['library_title'])}</h2><p class="lead">{H(c['library'])}</p><p class="small">{H(c['art_note'])}</p></div><div class="art"><img src="{pre}media/fool.webp" alt="{'迷幻极光的愚人牌' if zh else 'Dreamy Aura Fool card'}" width="700" height="1200" loading="lazy"><img src="{pre}media/star.webp" alt="{'迷幻极光的星星牌' if zh else 'Dreamy Aura Star card'}" width="700" height="1200" loading="lazy"></div></section>
-<section class="section" id="screens"><h2>{H(c['gallery_title'])}</h2><div class="gallery">{gallery}</div><details><summary>{H(c['walkthrough'])}</summary><img src="{pre}media/demo.gif" alt="{H(c['walkthrough_alt'])}" loading="lazy"></details></section>
-</main><footer class="shell"><span>{H(c['footer'])}</span><a href="https://github.com/{cfg['repository']}">{H(c['source'])} ↗</a></footer><script id="spread-data" type="application/json">{data}</script><script src="{pre}spreads.js" defer></script></body></html>'''
-  (dest/'index.html').write_text(body)
- print(out)
+H = html.escape
+
+
+def build(repo, out):
+    cfg = json.loads((repo / 'site/project.json').read_text())
+    content = json.loads((repo / 'site/content.json').read_text())
+    out.mkdir(parents=True, exist_ok=True)
+    media = out / 'media'
+    media.mkdir(exist_ok=True)
+    shutil.copy(repo / 'site/style.css', out / 'style.css')
+    for src, dest in [
+        ('docs/readme/assets/frankie.svg', 'signature.svg'),
+        ('docs/readme/banner.png', 'banner.png'),
+        ('docs/readme/assets/fool.webp', 'fool.webp'),
+        ('docs/readme/assets/star.webp', 'star.webp'),
+    ]:
+        shutil.copy(repo / src, media / dest)
+    shots = ['home-current.png', 'spreads-current.png', 'picking-current.png', 'library-current.png']
+    for n in shots:
+        shutil.copy(repo / 'site/assets' / n, media / n)
+    shutil.copy(repo / 'site/assets/demo.gif', media / 'demo.gif')
+    (out / '.nojekyll').touch()
+
+    for lang, c in content.items():
+        zh = lang == 'zh'
+        locale = 'zh-CN' if zh else 'en'
+        pre = '../' if zh else './'
+        dest = out / 'zh' if zh else out
+        dest.mkdir(exist_ok=True)
+
+        panel_items = lambda xs: ''.join(
+            f'<li><h3>{H(title)}</h3><p>{H(desc)}</p></li>' for title, desc in xs
+        )
+        deck_items = ''.join(
+            f'<li><strong>{H(name)}</strong><span>{H(desc)}</span></li>'
+            for name, desc in c['decks_items']
+        )
+        gallery = ''.join(
+            f'<figure><a href="{pre}media/{n}"><img src="{pre}media/{n}" alt="{H(cap)}" width="1468" height="1247" loading="lazy"></a><figcaption>{H(cap)}</figcaption></figure>'
+            for n, cap in zip(shots, c['captions'])
+        )
+        nav_links = (
+            f'<a href="#ai">{H(c["nav"][0])}</a>'
+            f'<a href="#decks">{H(c["nav"][1])}</a>'
+            f'<a href="#api">{H(c["nav"][2])}</a>'
+            f'<a href="#screens">{H(c["nav"][3])}</a>'
+            f'<a href="{pre}" lang="en"{" aria-current=\"page\"" if not zh else ""}>EN</a>'
+            f'<a href="{pre}zh/" lang="zh-CN"{" aria-current=\"page\"" if zh else ""}>中文</a>'
+        )
+        title = c['title']
+        body = f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{H(title)}</title><meta name="description" content="{H(c['intro'])}"><meta name="theme-color" content="#030308"><link rel="stylesheet" href="{pre}style.css"><link rel="canonical" href="{cfg['pages_url']+('zh/' if zh else '')}"><link rel="alternate" hreflang="en" href="{cfg['pages_url']}"><link rel="alternate" hreflang="zh-CN" href="{cfg['pages_url']}zh/"><meta property="og:type" content="website"><meta property="og:url" content="{cfg['pages_url']+('zh/' if zh else '')}"><meta property="og:title" content="Frankie Tarot"><meta property="og:description" content="{H(c['intro'])}"><meta property="og:image" content="{cfg['pages_url']}media/banner.png"></head><body>
+<a class="skip" href="#main">{H(c['skip'])}</a><header class="shell"><a class="brand" href="{pre}"><img src="{pre}media/signature.svg" alt="Frankie" width="96" height="40"><span>TAROT</span></a><nav aria-label="{'页面导航' if zh else 'Page navigation'}">{nav_links}</nav></header>
+<main id="main" class="shell">
+<section class="hero"><div><p class="eyebrow">AURA / TAROT</p><h1>{H(c['headline']).replace(chr(10),'<br>')}</h1><p class="lead">{H(c['intro'])}</p><a class="button" href="{cfg['app_url']}">{H(c['open'])} ↗</a></div><figure class="hero-screen"><img src="{pre}media/home-current.png" alt="{H(c['captions'][0])}" width="1468" height="1247" fetchpriority="high"></figure></section>
+<section class="section spotlight" id="ai"><div><p class="eyebrow">{H(c['ai_eyebrow'])}</p><h2>{H(c['ai_title'])}</h2><p class="lead">{H(c['ai_lead'])}</p><p class="detail">{H(c['ai_detail'])}</p></div><div class="panel"><ul class="panel-list">{panel_items(c['ai_points'])}</ul></div></section>
+<section class="section library" id="decks"><div><p class="eyebrow">{H(c['decks_eyebrow'])}</p><h2>{H(c['decks_title'])}</h2><p class="lead">{H(c['decks_lead'])}</p><ul class="deck-list">{deck_items}</ul><p class="detail">{H(c['spreads_note'])}</p><p class="small">{H(c['art_note'])}</p></div><div class="art"><img src="{pre}media/fool.webp" alt="{'迷幻极光的愚人牌' if zh else 'Dreamy Aura Fool card'}" width="700" height="1200" loading="lazy"><img src="{pre}media/star.webp" alt="{'迷幻极光的星星牌' if zh else 'Dreamy Aura Star card'}" width="700" height="1200" loading="lazy"></div></section>
+<section class="section companion" id="api"><div><p class="eyebrow">{H(c['api_eyebrow'])}</p><h2>{H(c['api_title'])}</h2><p class="lead">{H(c['api_lead'])}</p><div class="action-row"><a class="button secondary" href="{H(c['api_overview_url'])}">{H(c['api_overview_label'])} ↗</a><a class="text-link" href="{H(c['api_repo_url'])}">{H(c['api_repo_label'])} ↗</a></div></div><div class="panel"><ul class="panel-list">{panel_items(c['api_points'])}</ul></div></section>
+<section class="section" id="screens"><p class="eyebrow">{H(c['gallery_eyebrow'])}</p><h2>{H(c['gallery_title'])}</h2><div class="gallery">{gallery}</div><details><summary>{H(c['walkthrough'])}</summary><img src="{pre}media/demo.gif" alt="{H(c['walkthrough_alt'])}" loading="lazy"></details></section>
+</main><footer class="shell"><span>{H(c['footer'])}</span><a href="https://github.com/{cfg['repository']}">{H(c['source'])} ↗</a></footer></body></html>'''
+        (dest / 'index.html').write_text(body)
+    print(out)
+
 
 def _sync_brand_assets(repo, out):
     import shutil, re
@@ -42,6 +78,7 @@ def _sync_brand_assets(repo, out):
         links = f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg"><link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">'
         content = content.replace("</head>", links + "</head>")
         page.write_text(content)
+
 
 _build_content = build
 def build(repo, out):
@@ -62,10 +99,15 @@ def _add_family_navigation(repo, out):
         content = page.read_text().replace("</body>", nav + "</body>")
         page.write_text(content)
 
+
 _build_native_intro = build
 def build(repo, out):
     _build_native_intro(repo, out)
     _add_family_navigation(repo, out)
 
-if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('--out',default='_site');a=ap.parse_args();build(Path(__file__).resolve().parents[1],Path(a.out).resolve())
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='_site')
+    a = ap.parse_args()
+    build(Path(__file__).resolve().parents[1], Path(a.out).resolve())
