@@ -44,13 +44,15 @@ def build(repo, out):
             f'<figure><a href="{pre}media/{n}"><img src="{pre}media/{n}" alt="{H(cap)}" width="1468" height="1247" loading="lazy"></a><figcaption>{H(cap)}</figcaption></figure>'
             for n, cap in zip(shots, c['captions'])
         )
+        en_current = ' aria-current="page"' if not zh else ''
+        zh_current = ' aria-current="page"' if zh else ''
         nav_links = (
             f'<a href="#ai">{H(c["nav"][0])}</a>'
             f'<a href="#decks">{H(c["nav"][1])}</a>'
             f'<a href="#api">{H(c["nav"][2])}</a>'
             f'<a href="#screens">{H(c["nav"][3])}</a>'
-            f'<a href="{pre}" lang="en"{" aria-current=\"page\"" if not zh else ""}>EN</a>'
-            f'<a href="{pre}zh/" lang="zh-CN"{" aria-current=\"page\"" if zh else ""}>中文</a>'
+            f'<a href="{pre}" lang="en"{en_current}>EN</a>'
+            f'<a href="{pre}zh/" lang="zh-CN"{zh_current}>中文</a>'
         )
         title = c['title']
         body = f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{H(title)}</title><meta name="description" content="{H(c['intro'])}"><meta name="theme-color" content="#030308"><link rel="stylesheet" href="{pre}style.css"><link rel="canonical" href="{cfg['pages_url']+('zh/' if zh else '')}"><link rel="alternate" hreflang="en" href="{cfg['pages_url']}"><link rel="alternate" hreflang="zh-CN" href="{cfg['pages_url']}zh/"><meta property="og:type" content="website"><meta property="og:url" content="{cfg['pages_url']+('zh/' if zh else '')}"><meta property="og:title" content="Frankie Tarot"><meta property="og:description" content="{H(c['intro'])}"><meta property="og:image" content="{cfg['pages_url']}media/banner.png"></head><body>
