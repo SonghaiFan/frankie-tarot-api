@@ -65,3 +65,13 @@ Open `/` and `/zh/` at desktop and 390px width. Toggle both spread controls and 
 Commit reviewed `site/` changes and relevant Pages workflow paths, then push `main`. The existing Pages workflow builds only this static introduction. App deployment is independent. Do not publish environment files, private recovery snapshots or unrelated code.
 
 检查双语、桌面与手机、位置切换、焦点、图片及链接。只提交本次审核的介绍页文件；不包含环境文件、私人恢复状态或其他未完成代码。
+
+## Editorial page, 2026-12-02
+
+The current `landing.py` builds a researched editorial introduction after the original metadata/brand assembly. Read `RESEARCH.md` before changing historical or implementation claims. `DESIGN.md` records the current composition and verification.
+
+The published `<main>` contains exactly one app image (`media/home-current.png`) in the opening, followed by article prose and one static domain figure. No interactive position demo, screenshot gallery, repeated app image or GIF is published. Earlier source captures and recording files remain in the repository as evidence; do not relabel them as newly captured.
+
+Edit both languages together in `landing.py`. Museum/publisher citations sit next to cultural claims. Owning GitHub source links support the implementation discussion. Do not infer asset licences, project-founder intentions, ancient origins, predictive efficacy or external-provider behavior from the presence of a file or a URL.
+
+Build with `python3 site/build.py`. Check EN/Chinese1440/390/320px, both color schemes, reduced motion and keyboard focus. Assert one `main img`, zero `main button,input,select`, zero published scripts, one h1 and valid local resources/anchors. Preserve `#table`, `#use`, `#screens`, `#recovery`, `#start`, canonical/alternate URLs, approved signature and family footer.
