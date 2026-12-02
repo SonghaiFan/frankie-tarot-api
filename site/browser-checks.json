@@ -1,0 +1,134 @@
+[
+  {
+    "lang": "en",
+    "width": 1440,
+    "scheme": "light",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 302.6875,
+    "anchors": []
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "scheme": "dark",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 302.6875,
+    "anchors": []
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "scheme": "light",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 387.953125,
+    "anchors": []
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "scheme": "dark",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 387.953125,
+    "anchors": []
+  },
+  {
+    "lang": "en",
+    "width": 320,
+    "scheme": "light",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 432.21875,
+    "anchors": []
+  },
+  {
+    "lang": "en",
+    "width": 320,
+    "scheme": "dark",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 432.21875,
+    "anchors": []
+  },
+  {
+    "lang": "zh-CN",
+    "width": 1440,
+    "scheme": "light",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 302.6875,
+    "anchors": []
+  },
+  {
+    "lang": "zh-CN",
+    "width": 1440,
+    "scheme": "dark",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 302.6875,
+    "anchors": []
+  },
+  {
+    "lang": "zh-CN",
+    "width": 390,
+    "scheme": "light",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 360.0625,
+    "anchors": []
+  },
+  {
+    "lang": "zh-CN",
+    "width": 390,
+    "scheme": "dark",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 360.0625,
+    "anchors": []
+  },
+  {
+    "lang": "zh-CN",
+    "width": 320,
+    "scheme": "light",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 359.8125,
+    "anchors": []
+  },
+  {
+    "lang": "zh-CN",
+    "width": 320,
+    "scheme": "dark",
+    "overflow": 0,
+    "images": 1,
+    "broken": 0,
+    "controls": 0,
+    "ctaBottom": 359.8125,
+    "anchors": []
+  }
+]

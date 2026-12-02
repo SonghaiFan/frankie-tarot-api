@@ -66,3 +66,16 @@ These do not test every MCP or API operation. Full service changes use the repos
 ## Publish / 发布
 
 Commit reviewed `site/` files and relevant `.github/workflows/pages.yml` changes only. Push `main`; the existing Pages workflow builds `_site`. Source data, MCP tool registration, the Fool art and banner paths also trigger rebuilding. Never add environment files, credentials or unrelated code. / 仅提交本次介绍页与相关构建路径，不包含密钥、环境文件或其他未完成修改。
+
+
+## Product-led landing composition (2026-12-02)
+
+`landing.json` owns the bilingual hero claim, primary action, visual sources, palette and three value chapters. `landing.css` owns the composition; `landing.py` runs after the existing source-derived build. The original rules, integration details and run instructions remain inside a supplementary disclosure, with existing anchor IDs preserved. Keep both languages current.
+
+See `ASSET-INVENTORY.md` for real screenshots, approved icons, visual-hammer choices and recording provenance. New `assets/demo-recorded.gif` files are actual browser interactions, sampled/retimed; Poker retains its previous genuine gameplay recording. Playback is opt-in and closing removes the motion image. Never create fake gameplay by animating still captures.
+
+The rendered styles/scripts use content hashes to avoid stale deployment caches. Verify the main action, guide anchor opening, GIF open/close, source-derived controls, EN/Chinese, image load and 390px layout. Stocks/OWSPACE follow system theme; paper Onitama and fixed dark Poker/Werewolf/Tarot API retain their established product identity. No runtime application code or environment files are changed by the landing build.
+
+## Editorial introduction
+
+`landing.py` composes the final bilingual editorial page after the source-derived build and family navigation. `landing.css` owns its semantic auto-theme tokens and responsive typography. `RESEARCH.md` records the pre-layout source ledger; `DESIGN.md` documents composition and verification. The deployed reference owns interactive exploration; this site uses one real documentation capture at the opening and no repeated product UI below it. Preserve source/semantic-version distinctions when editing the essays. Build with `python3 site/build.py`.
