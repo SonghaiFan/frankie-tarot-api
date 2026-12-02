@@ -1,5 +1,7 @@
 # Tarot API introduction design
 
+> **Retired standalone introduction,2026-12-02.** Tarot API now belongs to the shared Tarot introduction: [English](https://songhaifan.github.io/frankie-tarot/#api) / [中文](https://songhaifan.github.io/frankie-tarot/zh/#api). No independent GitHub Pages site or redirect page is to be published from this repository. The Pages publishing/schedule workflow is removed; hosting disablement is coordinated separately after canonical-page verification. The research, assets and local builder below are retained as archival material for that shared chapter. The service and full API reference remain at https://tarot-api.songhai.site/.
+
 Reading this as: an editorial introduction for developers building with tarot data, with a spacious monochrome reference-book language, leaning toward native CSS and meaningful schema notation.
 
 DESIGN_VARIANCE 6 / MOTION_INTENSITY 2 / VISUAL_DENSITY 2. Static reading is intentional: the full deployed docs own exploration. Existing black/white Frankie identity, real signature and EN/Chinese routes are preserved. Auto light/dark tokens govern the entire page; no section theme flip. Sharp four-pixel corners; system sans plus semantic monospace identifiers. No dependency added.
