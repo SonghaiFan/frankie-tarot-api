@@ -1,5 +1,7 @@
 # Tarot API: research before composition
 
+> **Retired standalone introduction,2026-12-02.** Tarot API now belongs to the shared Tarot introduction: [English](https://songhaifan.github.io/frankie-tarot/#api) / [中文](https://songhaifan.github.io/frankie-tarot/zh/#api). No independent GitHub Pages site or redirect page is to be published from this repository. The Pages publishing/schedule workflow is removed; hosting disablement is coordinated separately after canonical-page verification. The research, assets and local builder below are retained as archival material for that shared chapter. The service and full API reference remain at https://tarot-api.songhai.site/.
+
 Researched 2026-12-02. App owner: app_tarot_api. Source snapshot `7bc2b6fb794ac0ad2e423a430ef51d9e00896792`. Read-only source research; no random endpoint, model request, database or App change.
 
 ## Thesis and page role

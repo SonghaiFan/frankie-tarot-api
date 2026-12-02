@@ -44,5 +44,12 @@
   "art_note": {
     "en": "Current product interface and original assets.",
     "zh": "素材来自项目当前界面与原始资源。"
+  },
+  "standalone_pages": false,
+  "shared_pages_url": "https://songhaifan.github.io/frankie-tarot/",
+  "variant_anchor": "api",
+  "shared_introduction": {
+    "en": "https://songhaifan.github.io/frankie-tarot/#api",
+    "zh-CN": "https://songhaifan.github.io/frankie-tarot/zh/#api"
   }
 }
