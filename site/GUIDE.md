@@ -75,3 +75,14 @@ The published `<main>` contains exactly one app image (`media/home-current.png`)
 Edit both languages together in `landing.py`. Museum/publisher citations sit next to cultural claims. Owning GitHub source links support the implementation discussion. Do not infer asset licences, project-founder intentions, ancient origins, predictive efficacy or external-provider behavior from the presence of a file or a URL.
 
 Build with `python3 site/build.py`. Check EN/Chinese1440/390/320px, both color schemes, reduced motion and keyboard focus. Assert one `main img`, zero `main button,input,select`, zero published scripts, one h1 and valid local resources/anchors. Preserve `#table`, `#use`, `#screens`, `#recovery`, `#start`, canonical/alternate URLs, approved signature and family footer.
+
+
+## One Tarot introduction, including API integration
+
+The only product Pages site is `https://songhaifan.github.io/frankie-tarot/` (Chinese under `zh/`). Its API chapter lives at `#api`; definition compatibility and integration resources have stable `#api-definitions` and `#api-start` anchors. Keep a visible internal API navigation link and a secondary opening link to the existing API docs at `https://tarot-api.songhai.site/`.
+
+The API reference, OpenAPI and MCP service remain at their existing addresses. Do not link to the retired `https://songhaifan.github.io/frankie-tarot-api/` Pages site. Links to the API source repository are valid and distinct from an independent product introduction.
+
+API prose in `landing.py` was researched against source snapshots documented in this repository's `RESEARCH.md`. It must remain self-contained at build time: do not import, read or copy from a sibling API checkout in CI, and do not fetch a catalog to build the introduction. When contracts change, manually recheck the owning core/data/adapters and update both languages and the local ledger. Preserve historical English / Chinese editorial summary / project modern extension distinctions, semantic revision versus dataset hash, manual local selection versus service sampling, and caller-owned orientation/state.
+
+Build `python3 site/build.py`; check both languages at1440/390/320px including dark/reduced-motion, native focus, exactly one main image, no demo controls/scripts, all anchors and local resources. GitHub Pages publishes only `_site/` via the existing workflow. App/API runtime deployments are outside this workflow.

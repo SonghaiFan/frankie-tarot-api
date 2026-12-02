@@ -51,3 +51,16 @@ One static semantic figure relates question, card, position and orientation. It 
 - Lighthouse is not installed; no performance score is claimed.
 
 No app/runtime behavior, provider requests, model calls, user data, commits, pushes or deployments changed in this editorial revision.
+
+
+## Unified App + API product (current scope)
+
+The canonical product site is `https://songhaifan.github.io/frankie-tarot/`. The API is an integration variant within that product, not an independent Pages introduction. The deployed App and API/reference endpoints are unchanged.
+
+The existing reader-first story continues into one `#api` chapter after culture, visual attribution, position context, manual selection, prompt construction and session recovery. Four restrained subheads explain source-bearing meanings, preserved definitions, explicit sampling responsibility, and REST/MCP sharing one core. This is an authored transition, not a second hero or a concatenation of two pages.
+
+The one-image opening retains Open Tarot as the primary action and adds the clear secondary API docs action. The top navigation has an internal API link. Stable anchors are `#api`, `#api-provenance`, `#api-definitions`, `#api-drawing` and `#api-start`; older canonical anchors remain meaningful. The API chapter adds no screenshot, demo or script. Its cited source links point at the separate implementation repository, while the product introduction remains singular.
+
+All integrated prose and the confirmed/inference/unknown research notes live in this repository. `site/build.py` and `landing.py` require only this checkout; no sibling API checkout, service fetch or model request is used by CI. A pre-existing navigation f-string was adjusted to work with local Python3.9 as well as CI Python3.12, without changing app behavior.
+
+Verification for this consolidation is recorded in the review artifacts and final commit/run report: canonical build, EN/Chinese1440/390/320px, dark/reduced motion, one main image, zero demo controls/scripts, valid anchors/resources and no retired API Pages URL in generated HTML. Publication follows the existing GitHub Pages workflow; the live application/service are not deployed by this change.
