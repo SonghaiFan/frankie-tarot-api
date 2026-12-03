@@ -372,9 +372,7 @@ export default function ApiDocsPage() {
           </section>
 
           <footer className="flex flex-col gap-4 border-t border-white/10 pt-8 text-[9px] font-light uppercase tracking-[0.3em] text-neutral-600 sm:flex-row sm:items-center sm:justify-between">
-            <a href="https://github.com/SonghaiFan" aria-label="Made by Songhai Fan" className="inline-flex w-fit items-center p-1.5 text-neutral-400 hover:text-white">
-              <span aria-hidden="true" className="block h-[26px] w-[76px] bg-current" style={{ mask: "url(/frankie-signature.svg) center / contain no-repeat" }} />
-            </a>
+            <a href="https://github.com/SonghaiFan" style={{ fontSize: 13, letterSpacing: "normal", textTransform: "none", whiteSpace: "nowrap", padding: "4px", color: "#b4b4bb" }}>songhai fan/范松海</a>
             <span>{copy.footer[0]}</span>
             <a className="inline-flex items-center gap-1.5 transition-colors duration-300 hover:text-white" href="https://github.com/SonghaiFan/frankie-tarot-api">{copy.footer[1]} <ArrowUpRight size={13} strokeWidth={1.5} /></a>
           </footer>
