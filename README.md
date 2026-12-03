@@ -1,10 +1,21 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>Frankie Tarot</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg">
+    <img src=".github/brand/icon-light.svg" width="56" height="56" alt="">
+  </picture><br>
+  Frankie Tarot
+</h1>
 
 <p align="center"><b>A quieter space to choose your cards, reveal a spread, and reflect on a question.</b></p>
 
 <p align="center">在安静的空间里选牌、揭开牌阵，围绕一个问题展开思考。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-tarot/">Introduction / 项目介绍</a> · <a href="https://tarot.songhai.site">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-tarot/issues">Issues</a></p>
+<p align="center">
+  <a href="https://tarot.songhai.site">Open app / 打开应用</a> ·
+  <a href="docs/guide.md">Guide / 指南</a> ·
+  <a href="#companion-api--配套-api">API</a> ·
+  <a href="https://github.com/SonghaiFan/frankie-tarot/issues">Issues</a>
+</p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Tarot — actual application interface"></p>
 
@@ -20,6 +31,51 @@ cd frankie-tarot
 npm ci
 npm run dev
 ```
+
+## What it does / 可以做什么
+
+**Choose by hand.** Pick a spread, then pick face-down cards. The browser shuffles and deals the hidden table locally, so your click selects a card that is already there; no model chooses cards in response to your question. Three card packs (Dreamy Aura, Modern Arcana, 1909 Historic) cover 78 cards, with 11 spreads.
+
+**亲手选牌。** 选定牌阵后点选暗牌。浏览器在本地洗牌、布好暗牌，点击选中的是桌上已有的那一张，不会由模型按你的问题临时挑牌。迷幻极光、现代重绘、百年馆藏三套卡包覆盖 78 张牌，另有 11 种牌阵。
+
+**Interpret only when you ask.** There is no automatic built-in reading. After the reveal you can open the question, spread instructions, positions, upright or reversed orientation and card meanings in ChatGPT, Claude or Gemini. That service receives the prompt text and may not prefill it; for Gemini the app also copies it to the clipboard.
+
+**解读由你发起。** 应用不会自动生成解读。揭牌后，可将问题、牌阵说明、牌位、正逆位与牌义带到 ChatGPT、Claude 或 Gemini。内容会发送给你所选的服务，对方不一定自动填入；Gemini 会同时复制到剪贴板。
+
+**Keep the current table.** The reading is recovered from this tab's session storage. It is not an account, cloud sync or a reading history. Tarot here is material for reflection, not prediction or professional advice.
+
+**保留当前牌局。** 当前牌局保存在本标签页的会话存储中，可以恢复；它不是账户、云同步或历史记录。这里的塔罗用于辅助思考，不构成预测或专业建议。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/assets/home-current.png" alt="Home screen / 首页"></td>
+    <td width="50%"><img src="docs/readme/assets/spreads-current.png" alt="Spread selection / 牌阵选择"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/readme/assets/picking-current.png" alt="Picking face-down cards / 点选暗牌"></td>
+    <td width="50%"><img src="docs/readme/assets/library-current.png" alt="Deck library / 牌库"></td>
+  </tr>
+</table>
+
+### Cards in context / 牌的来历
+
+Tarot began in the history of European playing cards; its use for divination developed much later, in the late eighteenth century. Pamela Colman Smith illustrated the 1909 deck associated with A. E. Waite. Further reading: [The Met](https://www.metmuseum.org/exhibitions/listings/2016/world-in-play/exhibition-galleries), [V&A](https://www.vam.ac.uk/articles/tarot-cards/), [The Morgan](https://www.themorgan.org/exhibitions/online/tarot/13).
+
+塔罗源自欧洲纸牌的历史，用于占卜是很久之后、十八世纪末才发展出来的用法。与 A. E. Waite 相关的 1909 牌组由 Pamela Colman Smith 绘制。延伸阅读见上方三处馆藏资料。
+
+## Companion API / 配套 API
+
+[Frankie Tarot API](https://github.com/SonghaiFan/frankie-tarot-api) owns the card data, spread definitions and optional random draws; the app loads its catalogs and keeps manual selection to itself. English primary meanings come from Waite's *The Pictorial Key to the Tarot* (1911), Chinese entries are editorial summaries, and project-written modern extensions are kept separately. Ten spreads are project designs; the Celtic Cross is adapted from the book.
+
+牌面数据、牌阵定义与可选随机抽牌由 [Frankie Tarot API](https://github.com/SonghaiFan/frankie-tarot-api) 提供；应用读取目录数据，手动选牌留在应用内。英文基础牌义出自 Waite 1911 年的《The Pictorial Key to the Tarot》，中文为编辑摘要，项目撰写的现代扩展单独存放。十种牌阵为项目设计，凯尔特十字改编自原书。
+
+| Entry / 入口 | URL |
+| --- | --- |
+| API docs / API 文档 | <https://tarot-api.songhai.site/> |
+| OpenAPI | <https://tarot-api.songhai.site/openapi.json> |
+| Reference MCP / 数据 MCP | `https://tarot-api.songhai.site/mcp/agent` |
+| App MCP / 应用 MCP | `https://tarot.songhai.site/mcp` ([details / 说明](mcp/README.md)) |
+| Source text / 原始文本 | <https://tarot-api.songhai.site/resources/pkt.txt> |
 
 ## Architecture & Structure / 技术栈与目录结构
 
