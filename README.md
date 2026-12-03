@@ -4,9 +4,21 @@
 
 <p align="center">面向应用与智能体的只读塔罗数据服务，提供双语牌义、牌阵定义与可选的抽牌功能。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-tarot/#api">Tarot introduction / 项目介绍</a> · <a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a></p>
+<p align="center"><a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="https://tarot-api.songhai.site/#mcp">Agent MCP</a> · <a href="https://tarot.songhai.site">Tarot · Web</a> · <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/ui.png" width="900" alt="Frankie Tarot API — project preview"></p>
+
+## First request / 第一个请求
+
+Read The Fool in English. The public endpoint accepts anonymous GET requests and returns JSON with `id` set to `maj00` and `name` set to `The Fool`.
+
+以下请求读取「愚人」的英文记录，无需密钥。将 `locale` 改为 `zh-CN` 即可读取中文记录。
+
+```sh
+curl -fsS 'https://tarot-api.songhai.site/api/v1/cards/maj00?locale=en'
+```
+
+[Open the JSON response / 打开实际响应](https://tarot-api.songhai.site/api/v1/cards/maj00?locale=en) · [OpenAPI](https://tarot-api.songhai.site/openapi.json) · [Agent guide / 智能体接入指南](https://tarot-api.songhai.site/agents.md)
 
 ## Quick Start / 本地运行
 
