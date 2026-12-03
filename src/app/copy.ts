@@ -12,7 +12,7 @@ type CopySet = {
   mcpTitle: string; mcpDescription: string; mcpHeads: string[]; mcpReturns: string[];
   mcpConfigLabel: string; mcpCallLabel: string; agentGuide: string; tryApp: string;
   errorsTitle: string; errorsDescription: string; errorHeads: string[]; errorWhen: string[];
-  openapi: string; author: string; footer: string[]; positions: string; card: string; cards: string;
+  openapi: string; footer: string[]; positions: string; card: string; cards: string;
 };
 
 export const COPY = {
@@ -65,7 +65,7 @@ export const COPY = {
     errorsTitle: "Errors", errorsDescription: "Every error shares one JSON envelope with a stable code. Fix the request rather than retrying it unchanged.",
     errorHeads: ["Status", "Code", "When"],
     errorWhen: ["A parameter is out of range, such as n=0 or locale=fr", "No card has that ID, e.g. /api/v1/cards/nope", "No spread has that ID, e.g. /api/v1/spreads/NOPE/draw", "No route matches", "Any method other than GET"],
-    openapi: "OpenAPI schema", author: "Made by Songhai Fan", footer: ["For reflection, not prediction", "Source"],
+    openapi: "OpenAPI schema", footer: ["For reflection, not prediction", "Source"],
     positions: "positions in draw order", card: "card", cards: "cards",
   },
   "zh-CN": {
@@ -117,7 +117,7 @@ export const COPY = {
     errorsTitle: "错误", errorsDescription: "所有错误都使用同一种 JSON 结构，并带有稳定的错误码。应修正请求，不要原样重试。",
     errorHeads: ["状态码", "错误码", "何时出现"],
     errorWhen: ["参数超出范围，例如 n=0 或 locale=fr", "没有这个 ID 的牌，例如 /api/v1/cards/nope", "没有这个 ID 的牌阵，例如 /api/v1/spreads/NOPE/draw", "没有匹配的路径", "使用了 GET 以外的方法"],
-    openapi: "OpenAPI Schema", author: "范松海", footer: ["用于反思，不作预测", "源码"],
+    openapi: "OpenAPI Schema", footer: ["用于反思，不作预测", "源码"],
     positions: "按抽牌顺序排列", card: "张牌", cards: "张牌",
   },
 } satisfies Record<Locale, CopySet>;

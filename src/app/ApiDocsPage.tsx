@@ -374,7 +374,7 @@ export default function ApiDocsPage() {
           <footer className="flex flex-col gap-4 border-t border-white/10 pt-8 text-[9px] font-light uppercase tracking-[0.3em] text-neutral-600 sm:flex-row sm:items-center sm:justify-between">
             <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               {copy.footer[0]}
-              <a href="https://github.com/SonghaiFan" className="text-xs normal-case tracking-normal text-neutral-400 hover:text-white hover:underline">{copy.author}</a>
+              <a href="https://github.com/SonghaiFan" className="text-xs normal-case tracking-normal text-neutral-400 hover:text-white hover:underline">Made by Songhai Fan</a>
             </span>
             <a className="inline-flex items-center gap-1.5 transition-colors duration-300 hover:text-white" href="https://github.com/SonghaiFan/frankie-tarot-api">{copy.footer[1]} <ArrowUpRight size={13} strokeWidth={1.5} /></a>
           </footer>
