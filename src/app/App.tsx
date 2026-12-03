@@ -38,7 +38,6 @@ import ReadingSection from "@/features/tarot/components/ReadingSection";
 import RitualCardStage from "@/features/tarot/components/RitualCardStage";
 import DeckLibrary from "@/features/tarot/components/DeckLibrary";
 import StatusToast from "@/shared/components/StatusToast";
-import AuthorCredit from "@/app/components/AuthorCredit";
 import printTheReading, { renderReadingImage } from "@/features/tarot/utils/printTheReading";
 import { useTarotAudio } from "@/features/tarot/hooks/useTarotAudio";
 import { useResponsive } from "@/shared/hooks/useResponsive";
@@ -694,10 +693,6 @@ const App: React.FC<{ host?: TarotHost; initialSnapshot?: TarotAppSnapshot; brie
       </AnimatePresence>
 
       {hostError && <div role="alert" className="fixed bottom-12 inset-x-4 z-[200] text-center text-sm text-red-200">{hostError}</div>}
-      {/* Creator Credit (the intro carries its own) */}
-      {gameState !== GameState.INTRO && <div className="fixed bottom-[calc(var(--safe-bottom)+0.5rem)] right-[calc(var(--safe-right)+1rem)] z-50 md:right-6">
-        <AuthorCredit openLink={openLink} />
-      </div>}
     </div>
   );
 };
