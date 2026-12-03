@@ -38,6 +38,7 @@ export interface TarotCardContext {
 }
 export interface TarotHost {
   expand?(): Promise<void>;
+  openLink?(url: string): Promise<void>;
   requestSpread?(question: string, locale: Locale): Promise<void>;
   summarize?(reading: TarotReadingRequest): Promise<void>;
   interpret(reading: TarotReadingRequest): Promise<void>;

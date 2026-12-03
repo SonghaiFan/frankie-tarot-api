@@ -42,6 +42,7 @@ async function send(text: string) {
 }
 const host:TarotHost={
   async expand(){if(bridge.getHostContext()?.availableDisplayModes?.includes('fullscreen')) await bridge.requestDisplayMode({mode:'fullscreen'});},
+  async openLink(url){if((await bridge.openLink({url})).isError) throw new Error('Host did not open the link');},
   async requestSpread(question,locale){
     smartSelectionFlowId=current?.flowId;
     await attach({question,locale,requestedAction:'select_spread',instruction:'Use list_tarot_spreads to choose a supported spread, then open_tarot with this exact question, locale, chosen spread and current flowId. The user requested the smart ritual; the UI will enter manual card picking. Do not pick, flip or interpret.'});

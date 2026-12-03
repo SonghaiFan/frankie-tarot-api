@@ -9,12 +9,14 @@ import {
 } from "motion/react";
 import { useTranslation } from "react-i18next";
 import FrankSignature from "@/app/components/FrankSignature";
+import AuthorCredit from "@/app/components/AuthorCredit";
 import { SILKY_EASE } from "@/shared/constants/ui";
 import AuraHeroCard from "./AuraHeroCard";
 import { setReflectionSubject } from "../scene/reflection";
 
 interface IntroSectionProps {
   quietEntrance?: boolean;
+  openLink?: (url: string) => Promise<void>;
 }
 
 // The card's slow drift: a 10s bob and sway around a 15° lean.
@@ -35,6 +37,7 @@ const fadeIn = (delay: number) => ({
 /** The home page: one card floating over still water, and a single way in. */
 const IntroSection: React.FC<IntroSectionProps> = ({
   quietEntrance = false,
+  openLink,
 }) => {
   const { t, i18n } = useTranslation();
   const entrance = (delay: number) => quietEntrance
@@ -156,6 +159,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
         <p className="flex items-center gap-7 text-[9px] font-light tracking-[0.42em] text-white/45 md:text-[10px]">
           <FrankSignature className="h-7 w-auto text-white/80 md:hidden" />
         </p>
+        <AuthorCredit openLink={openLink} className="relative z-10" />
       </motion.div>
     </motion.div>
   );
