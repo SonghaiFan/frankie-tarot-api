@@ -38,6 +38,7 @@ import ReadingSection from "@/features/tarot/components/ReadingSection";
 import RitualCardStage from "@/features/tarot/components/RitualCardStage";
 import DeckLibrary from "@/features/tarot/components/DeckLibrary";
 import StatusToast from "@/shared/components/StatusToast";
+import AuthorCredit from "@/app/components/AuthorCredit";
 import printTheReading, { renderReadingImage } from "@/features/tarot/utils/printTheReading";
 import { useTarotAudio } from "@/features/tarot/hooks/useTarotAudio";
 import { useResponsive } from "@/shared/hooks/useResponsive";
@@ -54,6 +55,7 @@ import { dealReadingTable, selectLocalCard } from "@/features/tarot/utils/localD
 
 const App: React.FC<{ host?: TarotHost; initialSnapshot?: TarotAppSnapshot; briefSummary?: {readingId:string;text:string}; initialSetup?: {question: string; spread: SpreadType; revision: number; autoStart?: boolean} }> = ({ host, initialSnapshot, initialSetup, briefSummary }) => {
   const { t, i18n } = useTranslation();
+  const openLink = host?.openLink;
   const locale = i18n.language as Locale;
 
   const { isMobile, isTablet, isShortViewport } = useResponsive();
@@ -473,7 +475,7 @@ const App: React.FC<{ host?: TarotHost; initialSnapshot?: TarotAppSnapshot; brie
       case GameState.INTRO:
         // Keyed so AnimatePresence plays its exit (the card flying off) while
         // the next stage appears; the other stages still swap as before.
-        return <IntroSection quietEntrance={returningFromLibrary} key="intro" />;
+        return <IntroSection quietEntrance={returningFromLibrary} openLink={openLink} key="intro" />;
       case GameState.LIBRARY:
         return (
           <DeckLibrary
@@ -693,8 +695,8 @@ const App: React.FC<{ host?: TarotHost; initialSnapshot?: TarotAppSnapshot; brie
 
       {hostError && <div role="alert" className="fixed bottom-12 inset-x-4 z-[200] text-center text-sm text-red-200">{hostError}</div>}
       {/* Creator Credit (the intro carries its own) */}
-      {gameState !== GameState.INTRO && <div className="fixed bottom-[calc(var(--safe-bottom)+0.75rem)] right-[calc(var(--safe-right)+1rem)] md:right-6 z-50 text-[9px] text-neutral-600 font-sans tracking-widest opacity-50 select-none pointer-events-none mix-blend-difference">
-        {locale === "en" ? "Made by Songhai Fan" : "作者 范松海"}
+      {gameState !== GameState.INTRO && <div className="fixed bottom-[calc(var(--safe-bottom)+0.5rem)] right-[calc(var(--safe-right)+1rem)] z-50 md:right-6">
+        <AuthorCredit openLink={openLink} />
       </div>}
     </div>
   );
