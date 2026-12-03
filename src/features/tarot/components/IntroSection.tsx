@@ -8,7 +8,6 @@ import {
   useTransform,
 } from "motion/react";
 import { useTranslation } from "react-i18next";
-import FrankSignature from "@/app/components/FrankSignature";
 import AuthorCredit from "@/app/components/AuthorCredit";
 import { SILKY_EASE } from "@/shared/constants/ui";
 import AuraHeroCard from "./AuraHeroCard";
@@ -154,12 +153,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
         {...entrance(1.4)}
         className="absolute bottom-[calc(var(--safe-bottom)+1rem)] right-[calc(var(--safe-right)+4%)] flex flex-col items-end gap-4 md:bottom-[calc(var(--safe-bottom)+4%)]"
       >
-        {/* On phones the logo comes down from the header to sign the page. */}
-
-        <p className="flex items-center gap-7 text-[9px] font-light tracking-[0.42em] text-white/45 md:text-[10px]">
-          <FrankSignature className="h-7 w-auto text-white/80 md:hidden" />
-        </p>
-        <AuthorCredit openLink={openLink} className="relative z-10" />
+        <AuthorCredit openLink={openLink} />
       </motion.div>
     </motion.div>
   );
