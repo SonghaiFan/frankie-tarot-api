@@ -276,6 +276,11 @@ export default function ApiDocsPage() {
                 </div>
               ))}
             </dl>
+            <p className="mb-5">
+              <a className={link} href={`${API_ORIGIN}/api/v1/cards/maj00?locale=${locale}`}>
+                {locale === "zh-CN" ? "查看「愚人」的实时 JSON 响应" : "Open the live JSON response for The Fool"}
+              </a>
+            </p>
             <CodeBlock locale={locale} label={`${copy.loadLabel} · javascript`}>{example.load}</CodeBlock>
             <p className="mb-4 mt-10 max-w-[62ch] text-[15px] font-light leading-7 text-neutral-400">{copy.drawIntro}</p>
             <div className="grid gap-3">
@@ -367,7 +372,9 @@ export default function ApiDocsPage() {
           </section>
 
           <footer className="flex flex-col gap-4 border-t border-white/10 pt-8 text-[9px] font-light uppercase tracking-[0.3em] text-neutral-600 sm:flex-row sm:items-center sm:justify-between">
-            <span className="inline-flex items-center gap-3"><a href="https://songhaifan.github.io/frankie-tarot-api/" aria-label="About Frankie tarot api" style={{ display: "inline-flex", alignItems: "center", padding: "6px", color: "inherit",  }}><span aria-hidden="true" style={{ display: "block", width: 76, height: 26, backgroundColor: "currentColor", mask: "url(/frankie-signature.svg) center / contain no-repeat", WebkitMask: "url(/frankie-signature.svg) center / contain no-repeat" }} /></a><span>MIT License</span></span>
+            <a href="https://github.com/SonghaiFan" aria-label="Made by Songhai Fan" className="inline-flex w-fit items-center p-1.5 text-neutral-400 hover:text-white">
+              <span aria-hidden="true" className="block h-[26px] w-[76px] bg-current" style={{ mask: "url(/frankie-signature.svg) center / contain no-repeat" }} />
+            </a>
             <span>{copy.footer[0]}</span>
             <a className="inline-flex items-center gap-1.5 transition-colors duration-300 hover:text-white" href="https://github.com/SonghaiFan/frankie-tarot-api">{copy.footer[1]} <ArrowUpRight size={13} strokeWidth={1.5} /></a>
           </footer>
