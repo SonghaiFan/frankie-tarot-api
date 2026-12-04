@@ -26,9 +26,9 @@ test('frozen reading survives catalog replacement, language changes and cold rec
  assert.equal(restoreSnapshot({...snapshot,spreadDefinition:{...frozen,id:'OTHER'}}),undefined);
 });
 
-test('pre-versioned tables use API legacy semantics while new readings select current semantics',()=>{
- registerRemoteSpreads([{...definition('current'),legacyDefinition:definition('legacy')}]);
- assert.equal(restoreReadingSpread('SINGLE')?.datasetVersion,'legacy');
- assert.equal(captureReadingSpread('SINGLE')?.datasetVersion,'current');
- assert.equal(getLocalizedSpread('SINGLE','en').labels?.[0],'current');
+test('an active snapshot must include a frozen spread definition',()=>{
+ const snapshot={version:1,stage:GameState.PICKING,question:'Question',spread:'SINGLE',
+   cardFaceStyle:'dreamy',pickedCards:[],revealedCardIds:[],readingId:'active'};
+ assert.equal(restoreSnapshot(snapshot),undefined);
+ assert.ok(restoreSnapshot({...snapshot,spreadDefinition:definition('current')}));
 });

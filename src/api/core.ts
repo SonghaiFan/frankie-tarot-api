@@ -10,7 +10,7 @@ const data = groundTruth as any;
 export const API_VERSION = "1";
 export const DATASET_VERSION = createHash("sha256").update(JSON.stringify(groundTruth)).digest("hex").slice(0, 16);
 export const CARD_IDS = data.cards.allIds.map((key: string) => data.cards.byId[key].image.replace(/\.[^.]+$/, "")) as string[];
-export const SPREAD_IDS = data.spreads.allIds.filter((id: string) => id !== "AUTO") as string[];
+export const SPREAD_IDS = data.spreads.allIds as string[];
 
 const localeText = (value: Record<string, string | undefined>, locale: ApiLocale) =>
   value[locale] ?? value.en ?? value["zh-CN"] ?? "";
@@ -100,7 +100,7 @@ export function randomCards(query: RandomCardsQuery, origin: string, random: (ma
   return { cards: ids.slice(0, query.n).map((id) => getCard(id, query.locale, origin)!), locale: query.locale };
 }
 
-function formatSpread(id: string, spread: any, locale: ApiLocale, version: string, legacy = false) {
+function formatSpread(id: string, spread: any, locale: ApiLocale) {
   const labels = (spread.layout.type === "absolute" ? spread.layout.positionLabels : spread.layout.labels)[locale] ?? [];
   return {
     id, name: localeText(spread.name, locale), names: spread.name,
@@ -111,21 +111,17 @@ function formatSpread(id: string, spread: any, locale: ApiLocale, version: strin
     layout: { type: spread.layout.type, positions: spread.layout.positions },
     interpretationInstruction: localeText(spread.interpretationInstruction, locale),
     interpretationInstructions: spread.interpretationInstruction,
-    interpretationProfile: data.interpretationProfiles[legacy ? "legacy" : "current"],
-    source: spread.interpretationSource ?? {kind: "modern-extension", label: "Legacy project-curated spread semantics, retained for existing readings.", references: []},
-    datasetVersion: version,
+    interpretationProfile: data.interpretationProfile,
+    source: spread.interpretationSource,
+    datasetVersion: DATASET_VERSION,
     defaultQuestions: spread.defaultQuestions ?? { en: [], "zh-CN": [] },
   };
 }
 
-export const spreadRevisionSchema = z.enum(["legacy", "pkt-1911-v1"]).default("legacy");
-export type SpreadRevision = z.infer<typeof spreadRevisionSchema>;
+export const spreadRevisionSchema = z.literal("pkt-1911-v1").optional();
 
-export function listSpreads(locale: ApiLocale, revision: SpreadRevision = "legacy") {
-  return SPREAD_IDS.map((id) => ({
-    ...formatSpread(id, revision === "legacy" ? data.legacySpreads[id] : data.spreads.byId[id], locale, revision === "legacy" ? data.legacyDatasetVersion : DATASET_VERSION, revision === "legacy"),
-    legacyDefinition: formatSpread(id, data.legacySpreads[id], locale, data.legacyDatasetVersion, true),
-  }));
+export function listSpreads(locale: ApiLocale) {
+  return SPREAD_IDS.map((id) => formatSpread(id, data.spreads.byId[id], locale));
 }
 
 type Card = NonNullable<ReturnType<typeof getCard>>;
@@ -145,8 +141,8 @@ export function isInPool(card: Card, pool: string) {
 }
 
 /** One random card per position from that position's pool, never repeating a card. Orientation belongs to the caller. */
-export function drawSpread(spreadId: string, locale: ApiLocale, origin: string, random: (max: number) => number = randomInt, revision: SpreadRevision = "legacy") {
-  const spread = listSpreads(locale, revision).find((item) => item.id === spreadId);
+export function drawSpread(spreadId: string, locale: ApiLocale, origin: string, random: (max: number) => number = randomInt) {
+  const spread = listSpreads(locale).find((item) => item.id === spreadId);
   if (!spread) return undefined;
   const deck = CARD_IDS.map((id) => getCard(id, locale, origin)!);
   const used = new Set<string>();

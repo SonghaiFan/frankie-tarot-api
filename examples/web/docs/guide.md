@@ -34,14 +34,6 @@ For the plugin adapter, configure `CORE_MCP_URL=https://tarot-api.songhai.site/m
 
 Use `.env.example` as a template for these public service URLs. Do not put secrets in `VITE_` variables.
 
-## Project notes
-
-### Naming and migration
-
-Both the user-facing app and API use the Frankie name: `frankie-tarot` and `frankie-tarot-api`. The original application repository and its Git history retain the Frankie name. The service and docs have their own repository and deployment. See [migration verification](migration.md).
-
-应用与 API 统一使用 Frankie 名称，分别为 frankie-tarot 和 frankie-tarot-api。两者通过公开接口连接；刷新、重试和追问保留同一次牌局，不重新抽牌。
-
 ## Development
 
 ```sh

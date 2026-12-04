@@ -40,7 +40,7 @@ new Function('require','module','exports',source.outputFiles[0].text)(require,mo
 const App=module.exports.default;
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT=true;
 const cards=Array.from({length:4},(_,rank)=>({id:`maj0${rank}`,suit:null,rank,names:{en:`Card ${rank}`,'zh-CN':`牌${rank}`},imageUrls:{redraw:'https://fixture/card.webp',dreamy:'https://fixture/card.webp',original:'https://fixture/card.webp'},keywords:{en:[],'zh-CN':[]},description:{en:'','zh-CN':''},meanings:{upright:{en:'up','zh-CN':'正'},reversed:{en:'down','zh-CN':'逆'}}}));
-const spread={id:'THREE',names:{en:'Three','zh-CN':'三张'},descriptions:{en:'','zh-CN':''},cardCount:3,labelsByLocale:{en:['Past','Present','Future'],'zh-CN':['过去','现在','未来']},cardPools:['FULL','FULL','FULL'],layout:{type:'flex',positions:null},interpretationInstructions:{en:'reflect','zh-CN':'反思'}};
+const spread={id:'THREE',names:{en:'Three','zh-CN':'三张'},descriptions:{en:'','zh-CN':''},cardCount:3,labelsByLocale:{en:['Past','Present','Future'],'zh-CN':['过去','现在','未来']},cardPools:['FULL','FULL','FULL'],layout:{type:'flex',positions:null},interpretationInstructions:{en:'reflect','zh-CN':'反思'},interpretationProfile:{id:'pkt-reflection-v1',templates:{en:'{{cards}}','zh-CN':'{{cards}}'}}};
 
 test('opening, picking, restore and final reveal never auto-interpret or call a draw endpoint',async()=>{
   const originalFetch=globalThis.fetch;

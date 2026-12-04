@@ -46,8 +46,8 @@ export async function handleTarotApi(request: Request): Promise<Response> {
     const locale = z.enum(["en", "zh-CN"]).safeParse(url.searchParams.get("locale") ?? "zh-CN");
     if (!locale.success) return bad(400, "VALIDATION_ERROR", "locale must be en or zh-CN.");
     const revision = spreadRevisionSchema.safeParse(url.searchParams.get("revision") ?? undefined);
-    if (!revision.success) return bad(400, "VALIDATION_ERROR", "revision must be legacy or pkt-1911-v1.");
-    return json({ spreads: listSpreads(locale.data, revision.data), locale: locale.data });
+    if (!revision.success) return bad(400, "VALIDATION_ERROR", "revision must be pkt-1911-v1.");
+    return json({ spreads: listSpreads(locale.data), locale: locale.data });
   }
   const drawMatch = path.match(/^\/api\/v1\/spreads\/([^/]+)\/draw$/);
   if (request.method === "GET" && drawMatch) {
@@ -56,8 +56,8 @@ export async function handleTarotApi(request: Request): Promise<Response> {
     let spreadId: string;
     try { spreadId = decodeURIComponent(drawMatch[1]); } catch { return bad(400, "INVALID_SPREAD_ID", "Spread ID is not valid URL encoding."); }
     const revision = spreadRevisionSchema.safeParse(url.searchParams.get("revision") ?? undefined);
-    if (!revision.success) return bad(400, "VALIDATION_ERROR", "revision must be legacy or pkt-1911-v1.");
-    const draw = drawSpread(spreadId, locale.data, origin, undefined, revision.data);
+    if (!revision.success) return bad(400, "VALIDATION_ERROR", "revision must be pkt-1911-v1.");
+    const draw = drawSpread(spreadId, locale.data, origin);
     return draw ? json(draw, 200, { "Cache-Control": "no-store" }) : bad(404, "SPREAD_NOT_FOUND", `No spread exists with ID '${drawMatch[1]}'.`);
   }
   if (/^\/api\/v1(?:\/|$)/.test(path)) {

@@ -27,7 +27,6 @@ export interface SpreadDefinition {
 
 export interface ApiSpread {
   interpretationProfile?: InterpretationProfile; source?: SpreadSource; datasetVersion?: string;
-  legacyDefinition?: ApiSpread;
   id: string; names: { en: string; "zh-CN": string };
   descriptions: { en: string; "zh-CN": string }; cardCount: number;
   labelsByLocale: { en: string[]; "zh-CN": string[] };
@@ -100,21 +99,18 @@ export const getLocalizedSpread = (id: SpreadType, locale: Locale, frozen?: ApiS
   };
 };
 
-/** Freeze API-owned semantics for a new table, removing nested compatibility data. */
+/** Freeze the API spread definition for this reading. */
 export function captureReadingSpread(id: SpreadType): ApiSpread | undefined {
   const remote = latestRemoteSpreads.get(id);
   if (!remote) return;
-  const {legacyDefinition: _legacy, ...definition} = structuredClone(remote);
+  const definition = structuredClone(remote);
   SPREADS[id] = spreadData(definition);
   return definition;
 }
 
-/** Pre-versioned tables use the API's compatibility definition, never guessed app labels. */
 export function restoreReadingSpread(id: SpreadType, frozen?: ApiSpread): ApiSpread | undefined {
-  const current = latestRemoteSpreads.get(id);
-  const remote = frozen ?? current?.legacyDefinition ?? current;
-  if (!remote) return;
-  const {legacyDefinition: _legacy, ...definition} = structuredClone(remote);
+  if (!frozen) return;
+  const definition = structuredClone(frozen);
   SPREADS[id] = spreadData(definition);
   return definition;
 }

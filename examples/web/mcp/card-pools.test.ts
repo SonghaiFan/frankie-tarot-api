@@ -37,6 +37,12 @@ test('manual clicks respect position pools, ignore repeats and survive private r
   const dealt = dealReadingTable(deck, () => 0.25);
   const table = new Map(dealt.map(card => [card.visualId!, card]));
   const pools: CardPoolType[] = ['MINOR_PIP','COURT','MAJOR'];
+  const spreadDefinition = {
+    id:'COURT', names:{en:'Court','zh-CN':'宫廷'}, descriptions:{en:'','zh-CN':''},
+    cardCount:3, layout:{type:'flex',positions:null}, labelsByLocale:{en:['A','B','C'],'zh-CN':['甲','乙','丙']},
+    cardPools:pools, interpretationInstructions:{en:'','zh-CN':''},
+    interpretationProfile:{id:'pkt-reflection-v1',templates:{en:'{{cards}}','zh-CN':'{{cards}}'}},
+  };
   let picked: typeof dealt = [];
   const wrong = dealt.find(card => isInPool(card,'MAJOR'))!;
   assert.strictEqual(selectLocalCard(table,picked,wrong.visualId!,pools),picked);
@@ -44,7 +50,7 @@ test('manual clicks respect position pools, ignore repeats and survive private r
     const tile = dealt.find(card => isInPool(card,pool))!;
     picked = selectLocalCard(table,picked,tile.visualId!,pools);
     assert.strictEqual(selectLocalCard(table,picked,tile.visualId!,pools),picked);
-    const saved = {version:1,readingId:'local-reading',stage:GameState.PICKING,question:'test',spread:'COURT',pickedCards:picked,dealtCards:dealt,revealedCardIds:[],cardFaceStyle:'dreamy'};
+    const saved = {version:1,readingId:'local-reading',stage:GameState.PICKING,question:'test',spread:'COURT',spreadDefinition,pickedCards:picked,dealtCards:dealt,revealedCardIds:[],cardFaceStyle:'dreamy'};
     const restored = restoreSnapshot(JSON.parse(JSON.stringify(saved)))!;
     assert.ok(restored);
     assert.deepEqual(restored.dealtCards,dealt);

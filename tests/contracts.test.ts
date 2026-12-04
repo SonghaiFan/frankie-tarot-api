@@ -59,7 +59,7 @@ test("REST payloads match shared and published contracts in both locales", async
   validateResponse("/health", await (await handleTarotApi(new Request(`${origin}/health`))).json());
 });
 
-test("MCP lists concrete output schemas and validates real calls, preserving legacy card text", async () => {
+test("MCP lists concrete output schemas and validates real calls, matching JSON text to structured output", async () => {
   const server = createAgentMcpServer(origin);
   const client = new Client({ name: "contract-tests", version: "1" });
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -76,7 +76,7 @@ test("MCP lists concrete output schemas and validates real calls, preserving leg
         const check = validator.getValidator(tool.outputSchema!)(result.structuredContent);
         assert.equal(check.valid, true, check.errorMessage);
         const text = (result.content as { type: string; text: string }[]).find(x => x.type === "text")!.text;
-        assert.deepEqual(JSON.parse(text), tool.name === "get_tarot_card" ? (result.structuredContent as any).card : result.structuredContent);
+        assert.deepEqual(JSON.parse(text), result.structuredContent);
       }
     }
     const failure = await client.callTool({ name: "get_tarot_card", arguments: { cardId: "NOPE" } });

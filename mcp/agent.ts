@@ -7,7 +7,7 @@ const localeSchema = z.enum(["en", "zh-CN"]).default("zh-CN");
 
 export function createAgentMcpServer(apiOrigin = process.env.PUBLIC_API_BASE_URL || "http://127.0.0.1:3001") {
   const server = new McpServer({ name: "frankie-tarot-agent", version: "1.0.0" }, {
-    instructions: "Only draw when the user explicitly delegates automatic drawing. A reading topic alone is not permission to draw; preserve manual spread/card selection in Frankie. Opening the table or choosing a spread is not consent to draw or interpret. Interpret only after an explicit user request. Draw calls have no seed, idempotency key or recovery endpoint; retain successful results and orientations. After an uncertain failure, explain that a retry creates a new draw and require an explicit retry decision. Never invent cards or claim a failed or unexecuted draw succeeded. Use actual returned IDs, positions and meanings. Prefer returned imageUrls.redraw over external image searches. Reuse saved results when asked to show a prior draw; a retry makes a new draw. Tools provide tarot card references and spread definitions (positions, labels and per-position card pools) for symbolic reflection. draw_tarot_spread draws one card per position from a spread's card pools, and get_random_tarot_cards returns distinct random cards; neither decides orientation, which belongs to the calling application with the reading itself. Do not present tarot as factual prediction, certainty, or probability. Primary meanings carry PKT 1911 English source references and editorial Chinese summaries. modernMeanings are retained project-curated extensions. Use revision pkt-1911-v1 for corrected PKT-adapted Celtic Cross positions; the default legacy revision preserves older consumers. Retain the exact returned definitions with each reading. Do not classify the seeker by historical complexion or gender descriptions, or treat historical illness, death or lawsuit language as factual predictions.",
+    instructions: "Only draw when the user explicitly delegates automatic drawing. A reading topic alone is not permission to draw; preserve manual spread/card selection in Frankie. Opening the table or choosing a spread is not consent to draw or interpret. Interpret only after an explicit user request. Draw calls have no seed, idempotency key or recovery endpoint; retain successful results and orientations. After an uncertain failure, explain that a retry creates a new draw and require an explicit retry decision. Never invent cards or claim a failed or unexecuted draw succeeded. Use actual returned IDs, positions and meanings. Prefer returned imageUrls.redraw over external image searches. Reuse saved results when asked to show a prior draw; a retry makes a new draw. Tools provide tarot card references and spread definitions (positions, labels and per-position card pools) for symbolic reflection. draw_tarot_spread draws one card per position from a spread's card pools, and get_random_tarot_cards returns distinct random cards; neither decides orientation, which belongs to the calling application with the reading itself. Do not present tarot as factual prediction, certainty, or probability. Primary meanings carry PKT 1911 English source references and editorial Chinese summaries. modernMeanings are retained project-curated extensions. Retain the exact returned definitions with each reading. Do not classify the seeker by historical complexion or gender descriptions, or treat historical illness, death or lawsuit language as factual predictions.",
   });
 
   server.registerTool("search_tarot_cards", {
@@ -39,8 +39,8 @@ export function createAgentMcpServer(apiOrigin = process.env.PUBLIC_API_BASE_URL
     inputSchema: { spreadId: z.enum(SPREAD_IDS as [string, ...string[]]), locale: localeSchema, revision: spreadRevisionSchema },
     outputSchema: drawOutputSchema,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  }, async ({ spreadId, locale, revision }) => {
-    const payload = drawSpread(spreadId, locale, apiOrigin, undefined, revision)!;
+  }, async ({ spreadId, locale }) => {
+    const payload = drawSpread(spreadId, locale, apiOrigin)!;
     return { structuredContent: payload, content: [{ type: "text", text: JSON.stringify(payload) }] };
   });
 
@@ -53,7 +53,7 @@ export function createAgentMcpServer(apiOrigin = process.env.PUBLIC_API_BASE_URL
   }, async ({ cardId, locale }) => {
     const card = getCard(cardId, locale, apiOrigin);
     if (!card) return { isError: true, content: [{ type: "text", text: `No tarot card matches ID '${cardId}'.` }] };
-    return { structuredContent: { card }, content: [{ type: "text", text: JSON.stringify(card) }] };
+    return { structuredContent: { card }, content: [{ type: "text", text: JSON.stringify({ card }) }] };
   });
 
   server.registerTool("list_tarot_spreads", {
@@ -62,8 +62,8 @@ export function createAgentMcpServer(apiOrigin = process.env.PUBLIC_API_BASE_URL
     inputSchema: { locale: localeSchema, revision: spreadRevisionSchema },
     outputSchema: spreadsOutputSchema,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-  }, async ({ locale, revision }) => {
-    const payload = { spreads: listSpreads(locale, revision), locale };
+  }, async ({ locale }) => {
+    const payload = { spreads: listSpreads(locale), locale };
     return { structuredContent: payload, content: [{ type: "text", text: JSON.stringify(payload) }] };
   });
 

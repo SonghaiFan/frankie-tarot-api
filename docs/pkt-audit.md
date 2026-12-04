@@ -95,10 +95,6 @@ Source SHA-256: `dd7e239c0e6dbe313550279359bf0ffc9d61c3e2d2389eeb706d409088ef2b6
 | pents13 | Queen of Pentacles | III.2 L1413 | III.2 L1413 | PKT aligned; modern extension preserved |
 | pents14 | King of Pentacles | III.2 L1398 | III.2 L1398 | PKT aligned; modern extension preserved |
 
-## Spread compatibility
+## Spread definitions
 
-CELTIC crown/foundation/passing/approaching positions and labels are synchronized with III.7 using a fixed left-facing convention. The ten-card app version is an explicit adaptation without automatic significator selection or redraw. Other spreads remain modern extensions. API legacyDefinition preserves the previous spread semantics and full prompt for pre-versioned readings. New readings should freeze the returned spread definition and card meanings in their private recovery state.
-
-## Rollout compatibility
-
-REST and MCP spread reads/draws default to `revision=legacy` for older clients. New clients explicitly request `revision=pkt-1911-v1`. Both carry API-owned templates and an immutable compatibility definition; Frankie requests the new revision and freezes each reading's selected semantics. The card catalog exposes PKT primary meanings plus the previous modern meanings separately.
+The Celtic Cross follows PKT III.7 using a fixed left-facing convention. The ten-card app version uses manual selection. The other spreads are project-authored. Each reading retains the returned definition and card meanings in private recovery state.
