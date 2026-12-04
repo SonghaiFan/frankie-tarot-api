@@ -4,6 +4,8 @@ import TarotCard from "./TarotCard";
 import { ArrowUpRight, Check, ChevronDown, Copy, Github, Menu, X } from "lucide-react";
 import { COPY, type Locale } from "./copy";
 import { API_BASE, examples } from "./examples";
+// Imported (not /frankie.svg) because Vite runs with publicDir: false, so the dev server would not serve it.
+import frankieMark from "../../public/frankie.svg";
 
 const POOLS = ["FULL", "MAJOR", "MINOR_PIP", "COURT", "SUIT_WANDS · SUIT_CUPS · SUIT_SWORDS · SUIT_PENTACLES"];
 const MCP_TOOLS: Array<[string, string]> = [
@@ -193,9 +195,12 @@ export default function ApiDocsPage() {
     <div className="api-docs-shell min-h-screen bg-[#030308] text-neutral-200 selection:bg-white/20">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#030308]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 lg:px-8">
-          <a href="#overview" className="flex items-center gap-4 text-white/90">
-            <img src="/frankie.svg" alt="Frankie" className="h-6 w-[84px] object-contain brightness-0 invert opacity-90" />
-            <span className="hidden border-l border-white/15 pl-4 text-[9px] font-light tracking-[0.42em] text-white/40 sm:block">API</span>
+          {/* One lockup: Frankie API (signature + tracked API, read as one name) | this product. */}
+          <a href="#overview" aria-label="Frankie API · Tarot" translate="no" className="flex shrink-0 items-center">
+            <img src={frankieMark} alt="" width={72} height={25} className="h-auto w-[72px]" />
+            <span aria-hidden="true" className="ml-2 mr-[-0.3em] text-[10px] font-light leading-none tracking-[0.3em] text-white/55">API</span>
+            <span aria-hidden="true" className="mx-3.5 h-4 w-px bg-white/20" />
+            <span aria-hidden="true" className="whitespace-nowrap text-[13px] font-normal leading-none tracking-[0.06em] text-white">Tarot</span>
           </a>
           <nav className="hidden items-center gap-7 xl:flex">
             {copy.nav.map((item, index) => (
@@ -241,7 +246,7 @@ export default function ApiDocsPage() {
           <section id="overview" className="grid scroll-mt-16 items-center gap-16 py-20 lg:min-h-[560px] lg:grid-cols-[1.1fr_.9fr] lg:py-28">
             <div>
               <Eyebrow>{copy.heroEyebrow}</Eyebrow>
-              <h1 className="mt-8 text-[clamp(36px,5vw,60px)] font-light leading-[1.15] tracking-[0.32em] text-white">TAROT<br />API</h1>
+              <h1 className="mt-8 text-[clamp(36px,5vw,60px)] font-light leading-[1.15] tracking-[0.32em] text-white">TAROT</h1>
               <div className="mt-8 h-px w-8 bg-white/40" />
               <p className="mt-8 max-w-[500px] text-[17px] font-light leading-8 text-neutral-300">{copy.heroDescription}</p>
               <div className="mt-10 flex flex-wrap gap-3">
