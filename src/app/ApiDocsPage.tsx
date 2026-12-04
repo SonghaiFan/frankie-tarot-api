@@ -20,6 +20,7 @@ const IMAGE_STYLES = ["cards", "cards_dreamy", "cards_rws_original"];
 
 // In dev the page talks to the deployed API, which also serves the card images.
 const API_ORIGIN = import.meta.env.DEV ? API_BASE : window.location.origin;
+const TAROT_APP_URL = "https://tarot.songhai.site/";
 
 const SECTION_IDS = ["overview", "quickstart", "endpoints", "spreads", "pools", "mcp", "errors"];
 
@@ -252,6 +253,7 @@ export default function ApiDocsPage() {
               <div className="mt-10 flex flex-wrap gap-3">
                 <a href="#quickstart" className="inline-flex items-center gap-2 border border-white bg-white px-5 py-3 text-[13px] tracking-[0.12em] text-black transition-colors duration-300 hover:bg-white/85">{copy.quickstart} <ArrowUpRight size={14} strokeWidth={1.5} /></a>
                 <a href="#endpoints" className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-[13px] tracking-[0.1em] text-neutral-300 transition-colors duration-300 hover:border-white/50 hover:text-white">{copy.reference}</a>
+                <a href={TAROT_APP_URL} className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-[13px] tracking-[0.1em] text-neutral-300 transition-colors duration-300 hover:border-white/50 hover:text-white">{copy.tryApp} <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.5} /></a>
               </div>
             </div>
             <HeroCards />
@@ -363,7 +365,7 @@ export default function ApiDocsPage() {
               <CodeBlock locale={locale} label={`${copy.response} · 200 · application/json`}>{example.mcpResponse}</CodeBlock>
             </div>
             <p className="mt-6 text-[15px] font-light leading-7 text-neutral-400">
-              <a className={link} href="/agents.md">{copy.agentGuide}</a> · <a className={link} href={`${import.meta.env.BASE_URL}openapi.json`}>{copy.openapi}</a> · <a className={link} href="https://tarot.songhai.site">{copy.tryApp}</a>
+              <a className={link} href="/agents.md">{copy.agentGuide}</a> · <a className={link} href={`${import.meta.env.BASE_URL}openapi.json`}>{copy.openapi}</a> · <a className={link} href={TAROT_APP_URL}>{copy.tryApp}</a>
             </p>
           </section>
 

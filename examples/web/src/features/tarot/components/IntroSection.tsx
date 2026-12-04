@@ -9,6 +9,7 @@ import {
 } from "motion/react";
 import { useTranslation } from "react-i18next";
 import AuthorCredit from "@/app/components/AuthorCredit";
+import { TarotApiLink } from "@/app/components/TarotApiLink";
 import { SILKY_EASE } from "@/shared/constants/ui";
 import AuraHeroCard from "./AuraHeroCard";
 import { setReflectionSubject } from "../scene/reflection";
@@ -151,8 +152,9 @@ const IntroSection: React.FC<IntroSectionProps> = ({
       </motion.p>
       <motion.div
         {...entrance(1.4)}
-        className="absolute bottom-[calc(var(--safe-bottom)+1rem)] right-[calc(var(--safe-right)+4%)] flex flex-col items-end gap-4 md:bottom-[calc(var(--safe-bottom)+4%)]"
+        className="absolute bottom-[calc(var(--safe-bottom)+1rem)] left-[calc(var(--safe-left)+4%)] right-[calc(var(--safe-right)+4%)] flex items-end justify-between gap-4 md:bottom-[calc(var(--safe-bottom)+4%)] md:left-auto"
       >
+        <TarotApiLink className="md:hidden" openLink={openLink} />
         <AuthorCredit openLink={openLink} />
       </motion.div>
     </motion.div>
