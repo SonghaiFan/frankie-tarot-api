@@ -1,0 +1,222 @@
+{
+  "appTitle": "Frankie Tarot",
+  "intro": {
+    "title": "塔罗",
+    "tagline1": "一个更安静的空间",
+    "tagline2": "照见更明亮的问题",
+    "pillar1": "反思",
+    "pillar2": "厘清",
+    "pillar3": "向前",
+    "footnote1": "同样的问题，",
+    "footnote2": "更开阔的视角。"
+  },
+  "header": {
+    "brand": "Frankie Tarot",
+    "library": "牌库",
+    "back": "返回",
+    "openLibraryTitle": "打开牌库",
+    "closeLibraryTitle": "关闭牌库",
+    "switchToChinese": "切换至中文",
+    "switchToEnglish": "切换至英文",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "stateLabels": {
+      "INTRO": "",
+      "LIBRARY": "牌库",
+      "INPUT": "Step 1 · 提问与牌阵",
+      "PICKING": "Step 2 · 抽牌",
+      "REVEAL": "Step 3 · 翻牌",
+      "READING": "Step 3 · 解读"
+    }
+  },
+  "input": {
+    "chooseSpread": "选择牌阵",
+    "chooseSpreadHint": "牌阵决定解读角度：感情、决策、全局扫描、关系镜像……先选对牌阵再发问。",
+    "confirmSpread": "确认牌阵",
+    "selectSpread": "选择牌阵",
+    "reselect": "重新选择",
+    "selectedSpread": "已选择「{{name}}」牌阵",
+    "meditation": "请闭上双眼，深呼吸三次\n在心中默念你的困惑，保持虔诚与专注",
+    "enterQuestion": "输入你的问题",
+    "fallbackPlaceholder": "在此输入你心中的疑惑...",
+    "divining": "感知中"
+  },
+  "picking": {
+    "instruction": "轻点抽牌，拖动可拨动牌群（共 {{count}} 张）"
+  },
+  "reading": {
+    "revealPrompt": "翻开每一张卡牌以显示解读",
+    "scrollForReading": "向下滚动查看解析",
+    "questionPrefix": "正在回应：",
+    "replay": "再念一次",
+    "replayTitle": "重播解读音频",
+    "save": "保存结果",
+    "saving": "正在保存…",
+    "saveTitle": "下载结果图片",
+    "saveToChatTitle": "将当前结果导出为 PNG 图片",
+    "prompt": "深入问问",
+    "promptTitle": "复制解读提示词",
+    "copyPromptButton": "复制提示词",
+    "copiedToast": "提示词已复制",
+    "seekAgain": "再次探索",
+    "webPromptReady": "牌已全部翻开，静心片刻，感受它们带来的启示。",
+    "thinkingPhrases": [
+      "正在向群星求问……",
+      "正在编织命运的丝线……",
+      "正在聆听低语……",
+      "正在校准宇宙回响……"
+    ],
+    "copyPrompt": {
+      "defaultQuestion": "综合指引",
+      "positionFallback": "卡牌",
+      "title": "我使用「{{spreadName}}」牌阵完成了一次塔罗解读。",
+      "question": "问题：{{question}}",
+      "cardsDrawn": "抽到的牌：",
+      "initialInterpretation": "当前解读：",
+      "request": "请基于这些内容，继续给出更深入、更细致的分析，重点关注牌与牌之间的隐藏联系，以及可执行的现实建议。"
+    }
+  },
+  "deck": {
+    "title": "塔罗牌库",
+    "cardFaces": {
+      "title": "单项选择牌面风格",
+      "subtitle": "选择在牌库与仪式各环节中展示的牌面艺术版本。",
+      "selected": "已选",
+      "dreamy": {
+        "name": "迷幻极光（Dreamy）",
+        "description": "现代数字气刷与发光剪影，高饱和橙蓝柔光全出血"
+      },
+      "redraw": {
+        "name": "超清无边重绘版",
+        "description": "700×1200 满版全出血，去除黑边与标题，现代高精还原"
+      },
+      "original": {
+        "name": "1909 经典馆藏原版",
+        "description": "百年维基高精扫描，保留初版真实纸纹、外框与手写题字"
+      }
+    },
+    "packs": {
+      "title": "主题卡包",
+      "subtitle": "卡面风格与牌背纹样的精选组合，切换整套塔罗牌的视觉意境。",
+      "selected": "当前卡包",
+      "apply": "应用卡包",
+      "customMix": "自定义混合搭配",
+      "customizePrompt": "自定义单独调整卡面与牌背",
+      "hideCustomize": "收起单独调整",
+      "cardFace": "正面卡面",
+      "cardBack": "背面牌背",
+      "tags": {
+        "new": "NEW",
+        "default": "MODERN",
+        "classic": "CLASSIC"
+      },
+      "dreamy": {
+        "name": "迷幻极光 (Dreamy Aura)",
+        "description": "全套数字气刷抽象剪影与发光晕染，搭配浩瀚星夜牌背。"
+      },
+      "redraw": {
+        "name": "现代重绘 (Modern Arcana)",
+        "description": "700×1200 高清满版无边重绘，搭配经典交织格纹牌背。"
+      },
+      "original": {
+        "name": "百年馆藏 (1909 Historic)",
+        "description": "1909 年初版韦特手绘古董馆藏扫描，搭配典雅黑白民艺花砖。"
+      }
+    },
+    "cardBacks": {
+      "title": "选择牌背",
+      "subtitle": "所选牌背会显示在所有未翻开的卡牌上。",
+      "selected": "已选",
+      "celestialCompass": {
+        "name": "交织格纹",
+        "description": "细密斜线编织"
+      },
+      "eclipseNocturne": {
+        "name": "星点",
+        "description": "散落星辰"
+      },
+      "thornBloom": {
+        "name": "花砖",
+        "description": "黑白民艺纹样"
+      },
+      "sacredGeometry": {
+        "name": "冰裂纹",
+        "description": "不规则开片纹理"
+      }
+    },
+    "frame": {
+      "title": "白边",
+      "none": "无白边",
+      "thin": "细",
+      "standard": "标准",
+      "wide": "宽"
+    },
+    "backColors": {
+      "title": "牌背颜色",
+      "gradient": "渐变",
+      "solid": "纯色",
+      "reset": "恢复默认",
+      "color": "颜色 {{number}}",
+      "remove": "删除颜色 {{number}}",
+      "add": "添加颜色",
+      "hint": "点击色块修改颜色，所有牌背会同步更新。"
+    },
+    "spreadsTitle": "牌阵库",
+    "spreadCardCount": "{{count}} 张牌",
+    "views": {
+      "cards": "卡牌",
+      "spreads": "牌阵"
+    },
+    "categories": {
+      "FULL": "全部牌",
+      "MAJOR": "大阿尔卡那",
+      "SUIT_WANDS": "权杖",
+      "SUIT_CUPS": "圣杯",
+      "SUIT_SWORDS": "宝剑",
+      "SUIT_PENTACLES": "星币"
+    }
+  },
+  "tooltip": {
+    "clickToReveal": "点击翻牌",
+    "clickForDetails": "点击查看详细内容"
+  },
+  "card": {
+    "diffMode": {
+      "current": "当前版本",
+      "original": "1909原版",
+      "diff": "对比",
+      "hint": "拖动滑块对比两版细节"
+    },
+    "reversedShort": "逆位",
+    "reversedLong": "逆位",
+    "interpretationTitle": "牌义启示",
+    "arcanaWisdom": "秘境智慧",
+    "keywords": "关键词",
+    "scrollToRead": "上滑阅读"
+  },
+  "print": {
+    "title": "塔罗解读",
+    "subtitle": "TAROT READING",
+    "questionLabel": "你的问题",
+    "interpretationLabel": "解读",
+    "filename": "tarot-reading",
+    "dateLocale": "zh-CN"
+  },
+  "staticScripts": {
+    "WELCOME": "静心凝视深渊。当你的直觉苏醒时，进入命运之门。",
+    "ASK": "心中的疑惑，是通往真理的钥匙。告诉我，你为何而来？",
+    "PICK": "在流动的命运中，选择你的指引。",
+    "REVEAL": "这就是，命运的回响。"
+  },
+  "errors": {
+    "readingSoftFail": "迷雾太浓，我看不到前路...",
+    "readingHardFail": "命运的丝线暂时纠缠不清，请静心片刻后再试。",
+    "silentStars": "星象暂时沉默，请稍后再试。",
+    "apiUnavailable": "牌库暂时无法连接。",
+    "retryConnection": "重新连接",
+    "retryReading": "再试一次"
+  },
+  "actions": {
+    "startDrawing": "开始抽牌"
+  }
+}
