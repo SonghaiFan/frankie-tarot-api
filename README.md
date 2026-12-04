@@ -1,23 +1,10 @@
+<p align="center"><a href="https://tarot.songhai.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assets/frankie-tarot-dark.png"><img src="docs/readme/assets/frankie-tarot-light.png" width="96" height="96" alt="Open the Frankie Tarot app"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://tarot-api.songhai.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assets/frankie-tarot-api-dark.png"><img src="docs/readme/assets/frankie-tarot-api-light.png" width="96" height="96" alt="Open the Frankie Tarot API documentation"></picture></a></p>
+
 <h1 align="center">Frankie Tarot</h1>
 
 <p align="center">Explore a 78-card tarot deck, its meanings, and 11 spreads. Try a reading in the web app or use the same catalog in your own app or agent.</p>
 
 <p align="center">探索 78 张塔罗牌的图像、牌义与 11 种牌阵。你可以在网页应用中亲手选牌，也可以把同一套资料接入自己的应用或智能体。</p>
-
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="160">
-      <a href="https://tarot.songhai.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assets/frankie-tarot-dark.png"><img src="docs/readme/assets/frankie-tarot-light.png" width="96" height="96" alt="Open the Frankie Tarot app"></picture></a><br>
-      <a href="https://tarot.songhai.site/">Frankie Tarot · 网页应用</a>
-    </td>
-    <td align="center" width="160">
-      <a href="https://tarot-api.songhai.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assets/frankie-tarot-api-dark.png"><img src="docs/readme/assets/frankie-tarot-api-light.png" width="96" height="96" alt="Open the Frankie Tarot API documentation"></picture></a><br>
-      <a href="https://tarot-api.songhai.site/">Frankie Tarot API · 接口文档</a>
-    </td>
-  </tr>
-</table>
-</div>
 
 ## Frankie Tarot API / 接口
 
@@ -65,8 +52,6 @@ curl -fsS 'https://tarot-api.songhai.site/api/v1/cards/maj00?locale=en'
     <td width="50%"><img src="examples/web/docs/readme/assets/library-current.png" alt="Browsing the deck library"><br>Deck library / 浏览牌库</td>
   </tr>
 </table>
-
-<p align="center"><a href="https://tarot.songhai.site/"><img src="examples/web/docs/readme/assets/current-mobile.png" width="240" alt="Frankie Tarot home screen on a phone"></a><br>Mobile home / 手机首页</p>
 
 ## Quick Start / 本地运行
 
