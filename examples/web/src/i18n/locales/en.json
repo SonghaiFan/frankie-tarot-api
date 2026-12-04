@@ -1,0 +1,222 @@
+{
+  "appTitle": "Frankie Tarot",
+  "intro": {
+    "title": "TAROT",
+    "tagline1": "A QUIETER SPACE",
+    "tagline2": "FOR BRIGHTER QUESTIONS",
+    "pillar1": "REFLECT",
+    "pillar2": "CLARIFY",
+    "pillar3": "MOVE FORWARD",
+    "footnote1": "SAME QUESTIONS.",
+    "footnote2": "A WIDER PERSPECTIVE."
+  },
+  "header": {
+    "brand": "FRANK TAROT",
+    "library": "Library",
+    "back": "Back",
+    "openLibraryTitle": "Open library",
+    "closeLibraryTitle": "Close library",
+    "switchToChinese": "Switch to Chinese",
+    "switchToEnglish": "Switch to English",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit Fullscreen",
+    "stateLabels": {
+      "INTRO": "",
+      "LIBRARY": "Library",
+      "INPUT": "Step 1 · Question & Spread",
+      "PICKING": "Step 2 · Draw",
+      "REVEAL": "Step 3 · Reveal",
+      "READING": "Step 3 · Reading"
+    }
+  },
+  "input": {
+    "chooseSpread": "Choose your spread",
+    "chooseSpreadHint": "The spread shapes the reading: love, decisions, life scans, relationship mirrors. Choose the right layout before you ask.",
+    "confirmSpread": "CONFIRM SPREAD",
+    "selectSpread": "SELECT A SPREAD",
+    "reselect": "RESELECT SPREAD",
+    "selectedSpread": "Selected spread: {{name}}",
+    "meditation": "Close your eyes and take three deep breaths.\nHold your question in your mind with sincerity and focus.",
+    "enterQuestion": "Enter your question",
+    "fallbackPlaceholder": "Type the question resting on your heart...",
+    "divining": "DIVINING..."
+  },
+  "picking": {
+    "instruction": "Tap to pick {{count}} cards. Drag to move the connected cards."
+  },
+  "reading": {
+    "revealPrompt": "Reveal every card to unlock the reading",
+    "scrollForReading": "Scroll to reveal the reading",
+    "questionPrefix": "Reflecting on:",
+    "replay": "REPLAY AUDIO",
+    "replayTitle": "Replay the reading audio",
+    "save": "SAVE RESULT",
+    "saving": "SAVING…",
+    "saveTitle": "Download the result as an image",
+    "saveToChatTitle": "Export this reading as a PNG image",
+    "prompt": "ASK DEEPER",
+    "promptTitle": "Copy interpretation prompt",
+    "copyPromptButton": "COPY PROMPT",
+    "copiedToast": "Prompt copied",
+    "seekAgain": "SEEK AGAIN",
+    "webPromptReady": "Your cards are ready. Take a moment, then explore their meaning.",
+    "thinkingPhrases": [
+      "Consulting the stars...",
+      "Weaving the threads of fate...",
+      "Listening for the whisper...",
+      "Aligning with the cosmos..."
+    ],
+    "copyPrompt": {
+      "defaultQuestion": "General guidance",
+      "positionFallback": "Card",
+      "title": "I did a tarot reading using the \"{{spreadName}}\" spread.",
+      "question": "Question: {{question}}",
+      "cardsDrawn": "Cards Drawn:",
+      "initialInterpretation": "Initial Interpretation:",
+      "request": "Please give a deeper and more detailed analysis of this reading, focusing on hidden connections between the cards and practical advice."
+    }
+  },
+  "deck": {
+    "title": "Tarot Deck Library",
+    "cardFaces": {
+      "title": "Individual Card Face Style",
+      "subtitle": "Choose the artwork edition displayed across the deck and rituals.",
+      "selected": "Selected",
+      "dreamy": {
+        "name": "Dreamy Aura",
+        "description": "Luminous psychedelic digital airbrush with glowing faceless silhouettes"
+      },
+      "redraw": {
+        "name": "Full-Bleed Restored",
+        "description": "700×1200 borderless redraw with enhanced clarity and full bleed"
+      },
+      "original": {
+        "name": "1909 Vintage Archive",
+        "description": "Authentic 1909 historical scan with original borders and lettering"
+      }
+    },
+    "packs": {
+      "title": "Curated Card Packs",
+      "subtitle": "Cohesive themes pairing card face artwork with matched card backs.",
+      "selected": "Active Pack",
+      "apply": "Apply pack",
+      "customMix": "Custom Combination",
+      "customizePrompt": "Customize card faces & backs individually",
+      "hideCustomize": "Hide individual customization",
+      "cardFace": "Front Face",
+      "cardBack": "Card Back",
+      "tags": {
+        "new": "NEW",
+        "default": "MODERN",
+        "classic": "CLASSIC"
+      },
+      "dreamy": {
+        "name": "Dreamy Aura Pack",
+        "description": "Luminous airbrush silhouettes with soft radiant glow, paired with the Star Field back."
+      },
+      "redraw": {
+        "name": "Modern Arcana Pack",
+        "description": "700×1200 borderless restored artwork, paired with the Woven Lines back."
+      },
+      "original": {
+        "name": "1909 Historic Pack",
+        "description": "Historic antique 1909 RWS archive scans, paired with classic Folk Tiles back."
+      }
+    },
+    "cardBacks": {
+      "title": "Choose your card back",
+      "subtitle": "Your selection appears on every face-down card.",
+      "selected": "Selected",
+      "celestialCompass": {
+        "name": "Woven Lines",
+        "description": "Crosshatched weave"
+      },
+      "eclipseNocturne": {
+        "name": "Star Field",
+        "description": "Scattered stars"
+      },
+      "thornBloom": {
+        "name": "Folk Tiles",
+        "description": "Black and white motif"
+      },
+      "sacredGeometry": {
+        "name": "Craquelure",
+        "description": "Crackle pattern"
+      }
+    },
+    "frame": {
+      "title": "White border",
+      "none": "None",
+      "thin": "Thin",
+      "standard": "Standard",
+      "wide": "Wide"
+    },
+    "backColors": {
+      "title": "Back colors",
+      "gradient": "Gradient",
+      "solid": "Solid",
+      "reset": "Reset",
+      "color": "Color {{number}}",
+      "remove": "Remove color {{number}}",
+      "add": "Add color",
+      "hint": "Edit a swatch to update every card back."
+    },
+    "spreadsTitle": "Spread Library",
+    "spreadCardCount": "{{count}} cards",
+    "views": {
+      "cards": "Cards",
+      "spreads": "Spreads"
+    },
+    "categories": {
+      "FULL": "All Cards",
+      "MAJOR": "Major Arcana",
+      "SUIT_WANDS": "Wands",
+      "SUIT_CUPS": "Cups",
+      "SUIT_SWORDS": "Swords",
+      "SUIT_PENTACLES": "Pentacles"
+    }
+  },
+  "tooltip": {
+    "clickToReveal": "Click to Reveal",
+    "clickForDetails": "Click to see more details"
+  },
+  "card": {
+    "diffMode": {
+      "current": "Current edition",
+      "original": "1909 Original",
+      "diff": "Compare",
+      "hint": "Drag slider to compare edition details"
+    },
+    "reversedShort": "Rev",
+    "reversedLong": "Reversed",
+    "interpretationTitle": "Interpretation",
+    "arcanaWisdom": "Arcana Wisdom",
+    "keywords": "Keywords",
+    "scrollToRead": "Swipe up to read"
+  },
+  "print": {
+    "title": "Tarot Reading",
+    "subtitle": "MYSTIC TAROT",
+    "questionLabel": "Your Question",
+    "interpretationLabel": "Interpretation",
+    "filename": "tarot-reading",
+    "dateLocale": "en-US"
+  },
+  "staticScripts": {
+    "WELCOME": "Be still and gaze into the void. When your intuition awakens, step through the gate of fate.",
+    "ASK": "The question in your heart is the key to truth. Tell me, what are you seeking?",
+    "PICK": "From the moving currents of fate, choose your guides.",
+    "REVEAL": "Now it appears. The echo of destiny."
+  },
+  "errors": {
+    "readingSoftFail": "The mist is too dense for me to see the path ahead...",
+    "readingHardFail": "The threads of fate are tangled for the moment. Please breathe and try again shortly.",
+    "silentStars": "The stars are silent for now. Please try again in a moment.",
+    "apiUnavailable": "The archive is temporarily out of reach.",
+    "retryConnection": "Reconnect",
+    "retryReading": "Try again"
+  },
+  "actions": {
+    "startDrawing": "START DRAWING"
+  }
+}
