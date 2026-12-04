@@ -7,7 +7,7 @@ The `frankie-tarot-api` Vercel project builds the repository root and serves `ht
 - `/mcp/agent`: Agent MCP.
 - `/openapi.json`, `/health`, `/images/*`: schema, health and artwork.
 
-`npm run build` builds docs into `dist/`, copies public assets and bundles the server into `.server/`. The root `vercel.json` configures the API deployment. GitHub Actions checks the project; Vercel deploys main. There is no GitHub Pages publishing workflow or packaged parallel release path in this repository. The [interactive documentation](https://tarot-api.songhai.site/) includes REST examples and Agent MCP setup. The [Tarot web app](https://tarot.songhai.site) consumes this service. Retired local `site/` assets are archival material, not another deployment target.
+`npm run build` builds docs into `dist/`, copies public assets and bundles the server into `.server/`. The root `vercel.json` configures the API deployment. GitHub Actions checks the project; Vercel deploys main. The [interactive documentation](https://tarot-api.songhai.site/) includes REST examples and Agent MCP setup. The [Tarot web app](https://tarot.songhai.site) consumes this service.
 
 ```sh
 npm ci

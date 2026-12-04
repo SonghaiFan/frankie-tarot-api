@@ -37,7 +37,7 @@ export function restoreSnapshot(value: unknown): TarotAppSnapshot | undefined {
     if ([GameState.PICKING,GameState.READING,GameState.REVEAL].includes(state.stage)) {
       // The remote catalog is empty on a fresh page, so restore from the saved
       // picks alone; the app finishes a pick it sees completed once spreads load.
-      if (typeof state.readingId !== 'string' || !state.readingId || !state.spread ||
+      if (typeof state.readingId !== 'string' || !state.readingId || !state.spread || !state.spreadDefinition?.interpretationProfile ||
         (state.stage !== GameState.PICKING && pickedCards.length < 1)) return;
     }
     if (state.dealtCards !== undefined) {
@@ -50,7 +50,6 @@ export function restoreSnapshot(value: unknown): TarotAppSnapshot | undefined {
         pickedCards.some(card => !dealt.some(tile => tile.visualId === card.visualId &&
           tile.image === card.image && tile.id === card.id && tile.isReversed === card.isReversed))) return;
     }
-    const { drawTargets: _legacy, ...rest } = state as TarotAppSnapshot & { drawTargets?: unknown };
-    return {...rest,pickedCards};
+    return {...state,pickedCards};
   } catch { return; }
 }

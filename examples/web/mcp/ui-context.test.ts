@@ -12,6 +12,7 @@ const cards=[
 ].map((card,i)=>({...card,suit:null,rank:card.id,isReversed:i===1,visualId:70+i}));
 const fixtureSpread = {id:'THREE',names:{en:'Fixture spread','zh-CN':'测试牌阵'},descriptions:{en:'fixture','zh-CN':'测试'},cardCount:3,
   labelsByLocale:{en:['Position 1','Position 2','Position 3'],'zh-CN':['位置1','位置2','位置3']},cardPools:['FULL','FULL','FULL'],
+  interpretationProfile:{id:'pkt-reflection-v1',templates:{en:'{{cards}}','zh-CN':'{{cards}}'}},
   interpretationInstructions:{en:'fixture','zh-CN':'测试'},layout:{type:'flex' as const,positions:null}};
 registerRemoteSpreads([fixtureSpread]);
 const reading:TarotReadingRequest={question:'我的工作方向？',spread:'THREE',cards,revealedCardIds:cards.map(c=>c.id),locale:'zh-CN'};
@@ -42,7 +43,7 @@ test('full interpretation requires a complete, unique, entirely revealed spread'
 });
 
 const snapshot:TarotAppSnapshot={version:1,readingId:'8cc59a71-b4fb-4cdb-abf8-6930e45d37ba',stage:GameState.PICKING,question:reading.question,spread:'THREE',
-  pickedCards:cards.slice(0,1),revealedCardIds:[],cardFaceStyle:'dreamy'};
+  pickedCards:cards.slice(0,1),revealedCardIds:[],cardFaceStyle:'dreamy',spreadDefinition:fixtureSpread};
 test('cold-page recovery preserves the exact reading before the remote catalog loads', () => {
   const catalog = { ...SPREADS };
   for (const key of Object.keys(SPREADS)) delete (SPREADS as any)[key];
@@ -60,7 +61,6 @@ test('private recovery preserves picked cards and orientation',()=>{
   const partial=restoreSnapshot({...snapshot,stage:GameState.READING,pickedCards:cards,revealedCardIds:[cards[1].id]})!;
   assert.deepEqual(partial.revealedCardIds,[cards[1].id]);
   assert.deepEqual(partial.pickedCards.map(c=>c.isReversed),[false,true,false]);
-  assert.ok(!('drawTargets' in restoreSnapshot({...snapshot,drawTargets:cards} as any)!), 'legacy draw targets are dropped');
   assert.equal(restoreSnapshot({...snapshot,revealedCardIds:[999]}),undefined);
   assert.equal(restoreSnapshot({...snapshot,pickedCards:[cards[0],cards[0]]}),undefined);
   assert.equal(restoreSnapshot({...snapshot,stage:GameState.READING,pickedCards:[]}),undefined);

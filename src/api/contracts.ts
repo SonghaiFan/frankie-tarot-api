@@ -31,7 +31,7 @@ export const positionSchema = z.object({
   x: z.number(), y: z.number(), rotation: z.number().optional(), zIndex: z.number().optional(),
   labelPosition: z.enum(["top", "bottom", "left", "right"]).optional(),
 });
-export const spreadDefinitionSchema = z.object({
+export const spreadSchema = z.object({
   id: z.string(), name: z.string(), names: localizedTextSchema,
   description: z.string(), descriptions: localizedTextSchema,
   cardCount: z.number().int().min(1).max(78), labels: z.array(z.string()), labelsByLocale: localizedListSchema,
@@ -41,7 +41,6 @@ export const spreadDefinitionSchema = z.object({
   defaultQuestions: localizedListSchema,
   interpretationProfile: interpretationProfileSchema, source: spreadSourceSchema, datasetVersion: z.string(),
 });
-export const spreadSchema = spreadDefinitionSchema.extend({legacyDefinition: spreadDefinitionSchema});
 export const drawnCardSchema = z.object({
   positionIndex: z.number().int().min(1).describe("One-based spread position"),
   positionLabel: z.string(), cardPool: cardPoolSchema, card: cardSchema,

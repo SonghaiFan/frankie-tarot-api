@@ -65,13 +65,13 @@ The server exposes these five read-only tools:
 - `list_tarot_spreads`: list the spreads with their positions and card pools.
 - `draw_tarot_spread`: draw one card per position of a spread, without orientation. Not idempotent.
 
-`get_tarot_card` returns `structuredContent: { card }`, while its text content is the JSON-serialized raw card for compatibility. The other four tools serialize their structured payload in text content. Do not assume a separate image tool exists: card results provide image URLs, and inline presentation depends on the client.
+Each tool returns the same payload in structured content and in its JSON text output. For `get_tarot_card`, the payload is `{ card }`. Do not assume a separate image tool exists: card results provide image URLs, and inline presentation depends on the client.
 
 ## Manual client evaluation
 
 API/protocol tests do not prove model tool selection or image rendering. In each target client, record the client/model version, actual calls, and visible results. Until run, these client behaviors are unverified:
 
-1. Register MCP, list all five tools, and retrieve `maj00`; check the structured wrapper and raw text card
+1. Register MCP, list all five tools, and retrieve `maj00`; compare the structured result with its JSON text
 2. Ask for “this week's fortune”; confirm no automatic draw without explicit delegation, and retain manual choices and app-owned orientation
 3. Explicitly request an automatic `THREE` draw; verify displayed cards and positions match the result and use returned `imageUrls.redraw`
 4. Ask to repeat the same draw; confirm no new random call
@@ -150,13 +150,13 @@ Frankie 只知道牌和牌阵：提供 78 张牌的中英文牌义，以及牌�
 - `list_tarot_spreads`：列出牌阵及其位置和牌池。
 - `draw_tarot_spread`：为牌阵的每个位置抽一张牌，不含正逆位；再次调用会重新随机抽牌。
 
-`get_tarot_card` 的 `structuredContent` 为 `{ card }`，但为了兼容，文本内容仍为原始卡牌对象的 JSON。其他四个工具的文本内容是其结构化结果的 JSON。不要假设存在单独的图片工具；卡牌结果提供图片链接，能否直接显示取决于客户端。
+所有工具的文本内容与结构化结果使用相同的 JSON 结构。不要假设存在单独的图片工具；卡牌结果提供图片链接，能否直接显示取决于客户端。
 
 ## 客户端人工验收
 
 API/协议测试不代表模型会正确选择工具或客户端会显示图片。应在每个目标客户端记录客户端/模型版本、实际调用和可见结果。完成验证前，以下行为均未获验证：
 
-1. 注册 MCP，列出五个工具，查询 `maj00`，检查结构化包装与原始文本卡牌
+1. 注册 MCP，列出五个工具，查询 `maj00`，核对结构化结果与文本 JSON
 2. 询问“本周运势”，确认没有明确委托时不会自动抽牌，且保留手动选择和应用负责的正逆位
 3. 明确要求自动抽取 `THREE`，核对展示的卡牌、位置与返回结果一致，并使用返回的 `imageUrls.redraw`
 4. 要求重复展示同一局，确认没有再次随机抽牌
@@ -168,4 +168,4 @@ API/协议测试不代表模型会正确选择工具或客户端会显示图片�
 
 ## PKT interpretation references
 
-Card `meanings` are the cited PKT 1911 English passages and editorial Chinese summaries; `modernMeanings` preserve the prior project-curated extension. Respect each orientation's `source.pkt.references`, including Two of Cups reversed from III.4. Keywords, descriptions and artwork remain project-curated and are not claimed to be exact quotations. Request `revision=pkt-1911-v1` consistently when listing or drawing corrected PKT-adapted spreads; omitted revision retains legacy semantics. Preserve the returned definition and actual cards with each reading. Treat historical descriptions as symbolic/historical evidence, never diagnoses, certain predictions or grounds for stereotyping a person.
+Card `meanings` are the cited PKT 1911 English passages and editorial Chinese summaries; `modernMeanings` preserve the prior project-curated extension. Respect each orientation's `source.pkt.references`, including Two of Cups reversed from III.4. Keywords, descriptions and artwork remain project-curated and are not claimed to be exact quotations. Spread lists and draws use the same PKT-adapted Celtic Cross definition. Preserve the returned definition and actual cards with each reading. Treat historical descriptions as symbolic/historical evidence, never diagnoses, certain predictions or grounds for stereotyping a person.

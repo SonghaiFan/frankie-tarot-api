@@ -1,4 +1,4 @@
-name: Check Franklin
+name: Check Tarot API
 on:
   push:
     branches: [main]

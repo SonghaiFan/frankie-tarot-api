@@ -32,3 +32,4 @@ jobs:
       - run: npm run mcp:test
       - run: npm run test:vercel
       - run: npm run test:interaction
+      - run: node --import tsx --test tests/reading-prompt.test.ts tests/reading-version.test.ts tests/card-back-appearance.test.ts

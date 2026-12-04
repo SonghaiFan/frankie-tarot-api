@@ -321,7 +321,7 @@ Example MCP configuration (the exact setup UI/configuration varies by client):
 }
 ```
 
-The table describes `structuredContent`. For compatibility, `get_tarot_card` returns `{ card }` in `structuredContent` but a **raw card object** serialized as JSON in its text content. The other four tools serialize their structured payload in text content. Preserve this distinction when parsing results.
+The table describes `structuredContent`. Each tool also serializes the same payload as JSON in its text content.
 
 These five tools return card data and image URLs; do not assume a separate image tool exists or that your client renders URLs as images. Use the returned `imageUrls.redraw` in a client-supported image renderer, or provide the image link when inline display is unavailable.
 
