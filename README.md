@@ -22,13 +22,30 @@ curl -fsS 'https://tarot-api.songhai.site/api/v1/cards/maj00?locale=en'
 
 ## Frankie Tarot App / 网页应用
 
-[Frankie Tarot](https://tarot.songhai.site/) is a reference app built on the public API. Choose a spread, pick cards by hand, and reveal them one at a time. The app loads the card and spread catalogs over REST and keeps the current reading in the browser.
+[Frankie Tarot](https://tarot.songhai.site/) is a quiet space to choose cards by hand, reveal a spread, and reflect on a question. It uses the public REST API for the card and spread catalogs.
 
-[Frankie Tarot](https://tarot.songhai.site/) 是基于公开 API 的示例应用。你可以选牌阵、亲手选牌，再逐一翻牌。应用通过 REST 读取卡牌和牌阵目录，当前牌局保存在浏览器中。
+[Frankie Tarot](https://tarot.songhai.site/) 是一个可以亲手选牌、揭开牌阵、围绕一个问题展开思考的空间。应用通过公开 REST API 读取卡牌与牌阵目录。
+
+- **Choose by hand.** Pick one of 11 spreads and select face-down cards from a table shuffled in your browser. Browse 78 cards across the Dreamy Aura, Modern Arcana, and 1909 Historic packs.<br>**亲手选牌。** 从 11 种牌阵中选一个，浏览器会先洗牌并布好暗牌，再由你亲手点选。牌库收录 78 张牌，提供迷幻极光、现代重绘、百年馆藏三套卡包。
+- **Reveal and reflect.** Turn over the cards and view their positions, orientations, and meanings. If you want a reading, send the question and spread to ChatGPT, Claude, or Gemini when you're ready.<br>**翻牌与解读。** 翻牌后查看牌位、正逆位与牌义。需要进一步解读时，可以主动把问题与牌阵带到 ChatGPT、Claude 或 Gemini。
+- **Return to your table.** The current reading stays in the browser tab and can be restored after a refresh.<br>**回到当前牌局。** 牌局保存在当前浏览器标签页，刷新后可以恢复。
 
 [Open the app / 打开应用](https://tarot.songhai.site/) · [App guide and local setup / 应用指南与本地运行](examples/web/README.md)
 
-<a href="https://tarot.songhai.site/"><img src="examples/web/docs/readme/assets/current-mobile.png" width="240" alt="Frankie Tarot showing the card-picking experience"></a>
+### App Screenshots / 应用截图
+
+<table>
+  <tr>
+    <td width="50%"><img src="examples/web/docs/readme/assets/home-current.png" alt="Frankie Tarot home screen"><br>Home / 首页</td>
+    <td width="50%"><img src="examples/web/docs/readme/assets/spreads-current.png" alt="Choosing a tarot spread"><br>Spread selection / 选择牌阵</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/web/docs/readme/assets/picking-current.png" alt="Selecting face-down cards from the table"><br>Manual card selection / 点选暗牌</td>
+    <td width="50%"><img src="examples/web/docs/readme/assets/library-current.png" alt="Browsing the deck library"><br>Deck library / 浏览牌库</td>
+  </tr>
+</table>
+
+<p align="center"><a href="https://tarot.songhai.site/"><img src="examples/web/docs/readme/assets/current-mobile.png" width="240" alt="Frankie Tarot home screen on a phone"></a><br>Mobile home / 手机首页</p>
 
 ## Quick Start / 本地运行
 
