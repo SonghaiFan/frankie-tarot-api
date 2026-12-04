@@ -1,3 +1,3 @@
-# API moved to Franklin
+# Deployment
 
-Core API, MCP tools, card data and developer documentation now live in https://github.com/SonghaiFan/franklin-tarot-api . This repository is the Frankie user-facing app and plugin adapter.
+See the [Frankie Tarot API deployment guide](../../../docs/api-deployment.md#web-example) for the web example's project settings and public endpoints.

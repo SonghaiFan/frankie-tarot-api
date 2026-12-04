@@ -14,20 +14,24 @@
   <a href="https://tarot.songhai.site">Open app / 打开应用</a> ·
   <a href="docs/guide.md">Guide / 指南</a> ·
   <a href="#companion-api--配套-api">API</a> ·
-  <a href="https://github.com/SonghaiFan/frankie-tarot/issues">Issues</a>
+  <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a>
 </p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Tarot — actual application interface"></p>
 
 ## Quick Start / 本地运行
 
+This is the reference web app for [Frankie Tarot API](../../README.md).
+
+这是 [Frankie Tarot API](../../README.md) 的网页示例应用。
+
 Requires Node.js 22+ and npm. The app connects to `https://tarot-api.songhai.site` by default; copy [`.env.example`](.env.example) to `.env.local` if you want to override `VITE_TAROT_API_URL`, `CORE_MCP_URL`, or `PUBLIC_BASE_URL`.
 
 需要 Node.js 22+ 与 npm。应用默认连接 `https://tarot-api.songhai.site`；如需自定义 `VITE_TAROT_API_URL`、`CORE_MCP_URL` 或 `PUBLIC_BASE_URL`，可复制 [`.env.example`](.env.example) 为 `.env.local` 后修改。
 
 ```sh
-git clone https://github.com/SonghaiFan/frankie-tarot.git
-cd frankie-tarot
+git clone https://github.com/SonghaiFan/frankie-tarot-api.git
+cd frankie-tarot-api/examples/web
 npm ci
 npm run dev
 ```
@@ -94,7 +98,7 @@ Built with **React 19**, **TypeScript**, **Vite 7**, **Tailwind CSS 4**, **Three
 | Command / 命令 | Description / 说明 |
 | --- | --- |
 | `npm run dev` | Start Vite dev server / 启动 Vite 开发服务器 |
-| `npm run typecheck` | Run TypeScript type-check (`tsc --noEmit`) / 运行 TypeScript 类型检查 |
+| `npm run typecheck` | Run TypeScript checks after `npm run build:vercel` generates the MCP handler / 先用 `npm run build:vercel` 生成 MCP 入口，再运行 TypeScript 类型检查 |
 | `npm run build` | Build frontend production bundle / 构建前端生产包 |
 | `npm run build:vercel` | Run full Vercel build (`scripts/vercel-build.mjs`) / 执行完整 Vercel 构建 |
 | `npm run mcp:dev` | Build and start the local MCP server / 构建并启动本地 MCP 服务 |
