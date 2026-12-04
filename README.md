@@ -1,14 +1,35 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>Frankie Tarot API</h1>
+<h1 align="center">Frankie Tarot</h1>
 
-<p align="center"><b>Read-only tarot data for applications and agents, with bilingual cards, spread definitions and optional draws.</b></p>
+<p align="center">Explore a 78-card tarot deck, its meanings, and 11 spreads. Try a reading in the web app or use the same catalog in your own app or agent.</p>
 
-<p align="center">面向应用与智能体的只读塔罗数据服务，提供双语牌义、牌阵定义与可选的抽牌功能。</p>
+<p align="center">探索 78 张塔罗牌的图像、牌义与 11 种牌阵。你可以在网页应用中亲手选牌，也可以把同一套资料接入自己的应用或智能体。</p>
 
-<p align="center"><a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="https://tarot-api.songhai.site/#mcp">Agent MCP</a> · <a href="https://tarot.songhai.site/">Open Frankie Tarot / 打开 App</a> · <a href="#frankie-tarot-app--网页应用">About the app / 应用介绍</a> · <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a></p>
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://tarot.songhai.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assets/frankie-tarot-dark.png"><img src="docs/readme/assets/frankie-tarot-light.png" width="96" height="96" alt="Open the Frankie Tarot app"></picture></a><br>
+      <a href="https://tarot.songhai.site/">Frankie Tarot · 网页应用</a>
+    </td>
+    <td align="center" width="160">
+      <a href="https://tarot-api.songhai.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assets/frankie-tarot-api-dark.png"><img src="docs/readme/assets/frankie-tarot-api-light.png" width="96" height="96" alt="Open the Frankie Tarot API documentation"></picture></a><br>
+      <a href="https://tarot-api.songhai.site/">Frankie Tarot API · 接口文档</a>
+    </td>
+  </tr>
+</table>
+</div>
 
-<p align="center"><img src="docs/readme/assets/ui.png" width="900" alt="Frankie Tarot API — project preview"></p>
+## Frankie Tarot API / 接口
 
-## First request / 第一个请求
+A public, read-only service for tarot card artwork, bilingual meanings, spread positions, and optional random draws. Use REST with OpenAPI for your own app, or connect Agent MCP to look up cards and spreads from an agent.
+
+公开的只读塔罗服务，提供卡牌图像、双语牌义、牌阵位置和可选的随机抽牌。可通过 REST 和 OpenAPI 接入自己的应用，也可通过 Agent MCP 让智能体查询牌义和牌阵。
+
+[API documentation / API 文档](https://tarot-api.songhai.site/) · [Agent MCP](https://tarot-api.songhai.site/#mcp) · [Issues](https://github.com/SonghaiFan/frankie-tarot-api/issues)
+
+<p align="center"><img src="docs/readme/assets/ui.png" width="900" alt="Frankie Tarot API documentation and card examples"></p>
+
+### First request / 第一个请求
 
 Read The Fool in English. The public endpoint accepts anonymous GET requests and returns JSON with `id` set to `maj00` and `name` set to `The Fool`.
 
