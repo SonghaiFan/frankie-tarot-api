@@ -377,9 +377,9 @@ npm run api
 node scripts/api-smoke.mjs http://127.0.0.1:3001
 ```
 
-One build serves documentation, REST, MCP, OpenAPI and card artwork. Vercel deploys the repository using its single `vercel.json`; GitHub Actions runs checks. See [deployment instructions](api-deployment.md). `npm run dev` previews the documentation site while editing.
+One build serves documentation, REST, MCP, OpenAPI and card artwork. Vercel deploys the API from the repository root; GitHub Actions runs checks. See [deployment instructions](api-deployment.md). `npm run dev` previews the documentation site while editing.
 
-The independent [Frankie Tarot app](https://github.com/SonghaiFan/frankie-tarot) is the reference consumer, live at [tarot.songhai.site](https://tarot.songhai.site). It loads card and spread references over REST, lets the user manually choose the spread and cards, and owns orientation and reading state. The optional random-draw endpoints do not describe or replace that manual workflow. There are no sibling source imports or local path dependencies.
+The [Frankie Tarot example](../examples/web/README.md) is the reference consumer, live at [tarot.songhai.site](https://tarot.songhai.site). It loads card and spread references over REST, lets the user manually choose the spread and cards, and owns orientation and reading state. The optional random-draw endpoints do not describe or replace that manual workflow. There are no sibling source imports or local path dependencies.
 
 Only the v1 API and stable card IDs are supported.
 
