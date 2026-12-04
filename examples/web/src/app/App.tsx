@@ -586,6 +586,7 @@ const App: React.FC<{ host?: TarotHost; initialSnapshot?: TarotAppSnapshot; brie
           pickedCount={pickedCards.length}
           onLibraryClick={toggleLibrary}
           onExpand={host?.expand}
+          openLink={openLink}
           onHomeClick={() => {
             resetTable(GameState.INTRO);
           }}

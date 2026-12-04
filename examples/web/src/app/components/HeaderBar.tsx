@@ -8,6 +8,7 @@ import {
 import React, { useState } from "react";
 import AudioVisualizer from "./AudioVisualizer";
 import FrankSignature from "./FrankSignature";
+import { TarotApiLink } from "./TarotApiLink";
 import { GameState } from "@/features/tarot/types";
 import { useTranslation } from "react-i18next";
 import { Locale } from "@/features/tarot/types";
@@ -20,6 +21,7 @@ interface HeaderBarProps {
   onLibraryClick: () => void;
   onHomeClick: () => void;
   onExpand?: () => Promise<void>;
+  openLink?: (url: string) => Promise<void>;
 }
 
 const HeaderBar: React.FC<HeaderBarProps> = ({
@@ -30,6 +32,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
   onLibraryClick,
   onHomeClick,
   onExpand,
+  openLink,
 }) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language as Locale;
@@ -100,6 +103,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
 
       {/* Right: Controls */}
       <div className="flex items-center gap-1 pointer-events-auto md:gap-2">
+        <TarotApiLink openLink={openLink} />
         <div className="hidden h-9 w-9 items-center justify-center sm:flex" aria-hidden="true">
           <AudioVisualizer isPlaying={isAudioPlaying} />
         </div>
