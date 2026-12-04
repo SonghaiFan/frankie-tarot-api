@@ -4,7 +4,7 @@
 
 <p align="center">面向应用与智能体的只读塔罗数据服务，提供双语牌义、牌阵定义与可选的抽牌功能。</p>
 
-<p align="center"><a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="https://tarot-api.songhai.site/#mcp">Agent MCP</a> · <a href="https://tarot.songhai.site">Tarot · Web</a> · <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a></p>
+<p align="center"><a href="https://tarot-api.songhai.site/">API docs / API 文档</a> · <a href="https://tarot-api.songhai.site/#mcp">Agent MCP</a> · <a href="#reference-app--示例应用">Example app / 示例应用</a> · <a href="https://github.com/SonghaiFan/frankie-tarot-api/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/ui.png" width="900" alt="Frankie Tarot API — project preview"></p>
 
@@ -63,6 +63,12 @@ Built with TypeScript, Node.js, `@modelcontextprotocol/sdk`, Zod, esbuild, React
 | `npm run mcp:agent` | `node --import tsx mcp/agent-main.ts` | Run the stdio MCP server directly / 直接运行 stdio 模式 MCP 服务 |
 | `npm run openapi:generate` | `node --import tsx scripts/generate-openapi.ts` | Regenerate `public/openapi.json` from contracts / 从契约重新生成 `public/openapi.json` |
 | `npm run preview` | `vite preview` | Preview the built documentation site / 预览构建后的文档站点 |
+
+## Reference App / 示例应用
+
+[Frankie Tarot](https://tarot.songhai.site) uses the public REST API to load cards and spreads. Manual selection, reveal, and the current reading stay in the app. See the [example source and local setup](examples/web/README.md).
+
+[Frankie Tarot](https://tarot.songhai.site) 通过公开 REST API 读取卡牌与牌阵。手动选牌、翻牌和当前牌局由应用管理。参见[示例源码与本地运行说明](examples/web/README.md)。
 
 ## Contributing / 参与贡献
 
