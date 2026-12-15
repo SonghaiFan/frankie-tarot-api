@@ -383,7 +383,6 @@ The [Frankie Tarot example](../examples/web/README.md) is the reference consumer
 
 Only the v1 API and stable card IDs are supported.
 
-Banner sources and update instructions: [README artwork](readme/README.md).
 
 ## License
 
